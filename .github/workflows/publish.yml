@@ -1,0 +1,54 @@
+# Publishes what is on main: packs the Apps, signs the list, and puts both on
+# the branch gh-pages, which GitHub Pages serves.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Holds the signing key, and lets only main have it.
+    environment: market
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Get what is published now
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages; then
+            git fetch --depth 1 origin gh-pages
+            git worktree add --detach "$RUNNER_TEMP/now" FETCH_HEAD
+          else
+            [ $? -eq 2 ] && touch "$RUNNER_TEMP/first"
+          fi
+
+      - name: Pack and sign
+        env:
+          MARKET_SIGNING_KEY: ${{ secrets.MARKET_SIGNING_KEY }}
+        run: |
+          if [ -e "$RUNNER_TEMP/first" ]; then set -- --first; else set -- --previous "$RUNNER_TEMP/now"; fi
+          node tools/market.mjs build "$@" --out "$RUNNER_TEMP/site"
+
+      - name: Publish
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/site"
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Publish ${GITHUB_SHA}"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git" gh-pages
+
+      - name: Say which Apps were not published
+        run: if [ -e "$RUNNER_TEMP/site.problems" ]; then cat "$RUNNER_TEMP/site.problems"; exit 1; fi

@@ -1,0 +1,52 @@
+# Checks what is submitted. It runs with the rights of this repository, so it
+# runs only what is on main: the files of a pull request are read from Git as
+# data, and nothing of them is ever checked out, installed or started.
+name: Check
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PULL_REQUEST: ${{ github.event.pull_request.number }}
+      SUBMITTED: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch what was submitted
+        run: git fetch --no-tags --no-recurse-submodules origin "+refs/pull/${PULL_REQUEST}/head:refs/submitted"
+
+      - name: Check it
+        env:
+          ACCOUNT_ID: ${{ github.event.pull_request.user.id }}
+          ACCOUNT_LOGIN: ${{ github.event.pull_request.user.login }}
+        run: node tools/market.mjs check --base HEAD --head "$SUBMITTED" --out "$RUNNER_TEMP/result"
+
+      - name: Have a model read it
+        if: vars.REVIEW_API_URL != ''
+        env:
+          REVIEW_API_URL: ${{ vars.REVIEW_API_URL }}
+          REVIEW_MODEL: ${{ vars.REVIEW_MODEL }}
+          REVIEW_API_KEY: ${{ secrets.REVIEW_API_KEY }}
+        run: node tools/market.mjs review --head "$SUBMITTED" --out "$RUNNER_TEMP/result"
+
+      - name: Say so on the pull request
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/market.mjs post --out "$RUNNER_TEMP/result"
