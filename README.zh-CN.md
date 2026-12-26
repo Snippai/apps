@@ -63,9 +63,9 @@
 
 ### 首次设置
 
-1. 在自己的电脑上运行 `node tools/market.mjs keygen market-key.pem`。请妥善备份私钥：丢失后，已安装的 Snippai 将无法接受新的列表。
-2. 在 **Settings → Environments** 中创建 `market`，只允许 `main` 分支使用，并把私钥保存为密钥 `MARKET_SIGNING_KEY`。
-3. 把公钥写入 Snippai（`src/main/apps/index.ts` 中的 `MARKET_KEYS`）。
+1. 在自己的电脑上运行 `node tools/market.mjs keygen market-key.pem`（需要 Node.js 24.6 或更高版本）。私钥写入 `market-key.pem`，公钥写入 `market-key.pem.pub`。请妥善备份私钥：丢失后，已安装的 Snippai 将无法接受新的列表。
+2. 在 **Settings → Environments** 中创建 `market`，只允许 `main` 分支使用，并把私钥（`market-key.pem` 的全部内容）保存为密钥 `MARKET_SIGNING_KEY`，然后删除该文件。
+3. 把公钥写入 Snippai（`src/main/apps/marketSignature.ts` 中的 `MARKET_KEYS`）。
 4. 把维护者的账号编号加入 `market.json` 的 `maintainers`。
 5. 保护 `main` 分支：只能通过 Pull Request 修改，需要一人批准，有新提交时批准失效，并要求 **check** 检查通过。
 6. 如需 AI 审核，请添加变量 `REVIEW_API_URL`（兼容 OpenAI 的接口，写到 `/v1`）和 `REVIEW_MODEL`，以及密钥 `REVIEW_API_KEY`。不设置时，其他检查照常运行。
@@ -88,6 +88,7 @@ Pull Request 下的评论会列出错误、需要重点查看的内容和模型�
 ### 更换地址或密钥
 
 - **更换地址**：把新地址加入 `market.json` 的 `bases`，旧地址保留到大多数用户都获取过新列表为止。
+- **密钥的组成**：一把密钥包含 Ed25519 和 ML-DSA-65 两部分，两者的签名都通过，Snippai 才接受列表。ML-DSA-65 能抵御量子计算机，Ed25519 经受过更长时间的检验。
 - **更换密钥**：把两个私钥依次写入 `MARKET_SIGNING_KEY`，并在新版 Snippai 中加入两个公钥。等到没有人使用只认识旧公钥的版本后，再移除旧密钥。
 
 `tools/market.mjs` 由 Snippai 的代码生成，请勿在此修改。

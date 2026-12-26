@@ -1,2 +1,5 @@
 .DS_Store
 node_modules/
+# The key of the market never belongs here.
+*.pem
+*.pem.pub

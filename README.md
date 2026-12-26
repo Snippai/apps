@@ -63,9 +63,9 @@ To let someone else publish your apps as well, add the number of their account t
 
 ### Set up
 
-1. On your own computer, run `node tools/market.mjs keygen market-key.pem`. Keep a copy of the private key somewhere safe: without it, no installed Snippai accepts a new list.
-2. In **Settings → Environments**, create `market`, allow only the branch `main`, and add the private key as the secret `MARKET_SIGNING_KEY`.
-3. Put the public key into Snippai (`MARKET_KEYS` in `src/main/apps/index.ts`).
+1. On your own computer, run `node tools/market.mjs keygen market-key.pem` (Node.js 24.6 or newer). It writes the private key to `market-key.pem` and the public one to `market-key.pem.pub`. Keep a copy of the private key somewhere safe: without it, no installed Snippai accepts a new list.
+2. In **Settings → Environments**, create `market`, allow only the branch `main`, and add the private key, which is all of `market-key.pem`, as the secret `MARKET_SIGNING_KEY`. Then delete the file.
+3. Put the public key into Snippai (`MARKET_KEYS` in `src/main/apps/marketSignature.ts`).
 4. Add the numbers of your accounts to `maintainers` in `market.json`.
 5. Protect `main`: pull requests only, one approval that new commits dismiss, and the check **check** has to pass.
 6. For the AI review, add the variables `REVIEW_API_URL` (an API like that of OpenAI, up to `/v1`) and `REVIEW_MODEL`, and the secret `REVIEW_API_KEY`. Without them the other checks still run.
@@ -88,6 +88,7 @@ Leave `versions` out to block all of them. If a higher version is in the market,
 ### Move, or change the key
 
 - **Another address**: add it to `bases` in `market.json`, and keep the old one until most people have seen the change.
+- **The key** is two in one, Ed25519 and ML-DSA-65, and Snippai accepts a list only when both have signed it. ML-DSA-65 withstands quantum computers; Ed25519 has been tested for longer.
 - **Another key**: put both private keys into `MARKET_SIGNING_KEY`, one after the other, and ship Snippai with both public keys. Remove the old one once nobody uses a Snippai that knows only that.
 
 `tools/market.mjs` is generated from the code of Snippai. Do not change it here.

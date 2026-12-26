@@ -20,9 +20,14 @@ jobs:
     # Holds the signing key, and lets only main have it.
     environment: market
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
+
+      # Signing needs 24.6 or newer.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
 
       - name: Get what is published now
         run: |

@@ -1,8 +1,8 @@
 // Generated from the code of Snippai (npm run market:repo). Do not change it here.
-import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, sign, verify } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, sign, verify } from "node:crypto";
 import { crc32, deflateRawSync } from "node:zlib";
 import { execFileSync } from "node:child_process";
 // \0rolldown/runtime.js
@@ -8534,6 +8534,79 @@ function fromJSONSchema(schema, params) {
 	};
 	return convertSchema(normalized, ctx);
 }
+// src/shared/parse.ts
+/**
+* Reads an untrusted payload with a schema: the parsed value, or null when it
+* does not match. Parsers of IPC and stored data return null rather than a
+* partially valid value, so this is the one way they call a schema.
+*/
+var parseOrNull = (schema, value) => {
+	const result = schema.safeParse(value);
+	return result.success ? result.data : null;
+};
+var isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+// src/main/apps/marketSignature.ts
+/**
+* The signature on the file of the market, made where Apps are published and
+* checked by every Snippai.
+*
+* A key of the market is several in one, each of another kind, and a file
+* counts only when every one of them has signed it. So it takes breaking all
+* kinds to forge one: Ed25519 falls to a quantum computer, ML-DSA-65 is made
+* to withstand one but is young.
+*/
+var signedFile = object({
+	/** The market as JSON: a text, so that what is checked is exactly what is read. */
+	signed: string(),
+	/** One for each part of each key in use, so that a key can be replaced. */
+	signatures: array(string()).min(1).max(10)
+});
+/** Said with everything that is signed, so that it counts for nothing else. */
+var bytesOf = (signed) => Buffer.from(`snippai-market-1\n${signed}`);
+var blocksOf = (text) => text.match(/-----BEGIN PRIVATE KEY-----[\s\S]+?-----END PRIVATE KEY-----/g) ?? [];
+var privatePartsOf = (privateKey) => blocksOf(privateKey).map((pem) => createPrivateKey(pem));
+/** A new private key: its parts as PEM, one after the other. */
+var createMarketKey = () => [generateKeyPairSync("ed25519"), generateKeyPairSync("ml-dsa-65")].map(({ privateKey }) => privateKey.export({
+	type: "pkcs8",
+	format: "pem"
+}).toString()).join("");
+/** The private keys in a text that has one after the other; null when one of them is not as `createMarketKey` makes it. */
+var readMarketKeys = (text) => {
+	const blocks = blocksOf(text);
+	const keys = Array.from({ length: Math.ceil(blocks.length / 2) }, (_, index) => blocks.slice(index * 2, index * 2 + 2).join("\n"));
+	const isWhole = (key) => privatePartsOf(key).map((part) => part.asymmetricKeyType).join() === "ed25519,ml-dsa-65";
+	return keys.length > 0 && keys.every(isWhole) ? keys : null;
+};
+/** What Snippai knows of a private key: its parts as SPKI in Base64, with a dot between them. */
+var publicKeyOf = (privateKey) => privatePartsOf(privateKey).map((part) => createPublicKey(part).export({
+	type: "spki",
+	format: "der"
+}).toString("base64")).join(".");
+var signMarket = (signed, privateKeys) => JSON.stringify({
+	signed,
+	signatures: privateKeys.flatMap(privatePartsOf).map((part) => sign(null, bytesOf(signed), part).toString("base64"))
+});
+/** What was signed with every part of one of the keys; null when nothing was. */
+var readSigned = (text, publicKeys) => {
+	let json;
+	try {
+		json = JSON.parse(text);
+	} catch {
+		return null;
+	}
+	const file = parseOrNull(signedFile, json);
+	if (!file) return null;
+	const bytes = bytesOf(file.signed);
+	const hasSigned = (part) => {
+		const publicKey = createPublicKey({
+			key: Buffer.from(part, "base64"),
+			format: "der",
+			type: "spki"
+		});
+		return file.signatures.some((signature) => verify(null, bytes, publicKey, Buffer.from(signature, "base64")));
+	};
+	return publicKeys.some((key) => key.split(".").every(hasSigned)) ? file.signed : null;
+};
 /** A formula that cannot be read; the message names the place for whoever wrote it. */
 var CalcError = class extends Error {};
 var numbers = (values) => values.flatMap((value) => Array.isArray(value) ? value.map(Number) : [Number(value)]);
@@ -32035,17 +32108,6 @@ object({
 	accentColor: accentColorSchema.transform((color) => color.toUpperCase()).catch(DEFAULT_APPEARANCE.accentColor),
 	reduceMotion: boolean().catch(DEFAULT_APPEARANCE.reduceMotion)
 }).catch(DEFAULT_APPEARANCE);
-// src/shared/parse.ts
-/**
-* Reads an untrusted payload with a schema: the parsed value, or null when it
-* does not match. Parsers of IPC and stored data return null rather than a
-* partially valid value, so this is the one way they call a schema.
-*/
-var parseOrNull = (schema, value) => {
-	const result = schema.safeParse(value);
-	return result.success ? result.data : null;
-};
-var isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 var VIEW_MAX_DEPTH = 8;
 var VIEW_BLOCK_TYPES = [
 	"stat",
@@ -32709,41 +32771,6 @@ object({
 	/** What the App may do, as shown to the user (`accessNames`). */
 	access: array(string().max(500)).max(50)
 });
-// src/main/apps/marketSignature.ts
-/** The signature on the file of the market: Ed25519, made where Apps are published and checked by every Snippai. */
-var signedFile = object({
-	/** The market as JSON: a text, so that what is checked is exactly what is read. */
-	signed: string(),
-	/** One for each key in use, so that a key can be replaced. */
-	signatures: array(string()).min(1).max(10)
-});
-/** Said with everything that is signed, so that it counts for nothing else. */
-var bytesOf = (signed) => Buffer.from(`snippai-market-1\n${signed}`);
-/** `privateKeys` as PEM. */
-var signMarket = (signed, privateKeys) => JSON.stringify({
-	signed,
-	signatures: privateKeys.map((key) => sign(null, bytesOf(signed), createPrivateKey(key)).toString("base64"))
-});
-/** What was signed with one of the keys (SPKI, as Base64); null when nothing was. */
-var readSigned = (text, publicKeys) => {
-	let json;
-	try {
-		json = JSON.parse(text);
-	} catch {
-		return null;
-	}
-	const file = parseOrNull(signedFile, json);
-	if (!file) return null;
-	const bytes = bytesOf(file.signed);
-	return publicKeys.some((key) => {
-		const publicKey = createPublicKey({
-			key: Buffer.from(key, "base64"),
-			format: "der",
-			type: "spki"
-		});
-		return file.signatures.some((signature) => verify(null, bytes, publicKey, Buffer.from(signature, "base64")));
-	}) ? file.signed : null;
-};
 // src/main/apps/zip.ts
 /** Writes a zip archive. The same files always give the same bytes, whenever and wherever it is made. */
 var VERSION = 20;
@@ -32987,10 +33014,6 @@ var createGit = (directory) => {
 var nameOfContent = (files, folder) => files.map(({ path, hash }) => `${hash} ${path.slice(folder.length)}`).sort().join("\n");
 // market/src/build.ts
 /** Makes what is published: the package of every App, and the signed file that lists them. */
-var publicKeyOf = (key) => createPublicKey(key).export({
-	type: "spki",
-	format: "der"
-}).toString("base64");
 var hash = (data) => createHash("sha256").update(data).digest("hex");
 var versionOf = ({ manifest }) => String(manifest.version);
 var sdkOf = ({ manifest }) => Number(manifest.sdk);
@@ -33327,7 +33350,7 @@ var HELP = `node tools/market.mjs <command>
   review  Has a model read it. Needs REVIEW_API_URL, REVIEW_MODEL and REVIEW_API_KEY.  --head  --out
   post    Puts the result on the pull request.  --out
   build   Makes the site.  --previous <folder>, or --first when there is none yet  --out <folder>
-  keygen  Makes the key the market is signed with.  <file>: where to write the private key`;
+  keygen  Makes the key the market is signed with.  <file>: where to write the private key; the public one goes beside it`;
 var { positionals: [command, target], values } = parseArgs({
 	allowPositionals: true,
 	options: {
@@ -33362,6 +33385,11 @@ var readOut = (name) => {
 	return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
 };
 var writeOut = (name, value) => fs.writeFileSync(path.join(outFolder(), name), JSON.stringify(value));
+/** Node.js can make both kinds of signature since 24.6. */
+var canSign = () => {
+	const [major, minor] = process.versions.node.split(".").map(Number);
+	if (major < 24 || major === 24 && minor < 6) fail(`This needs Node.js 24.6 or newer; this is ${process.version}`);
+};
 var git = createGit(".");
 var filesOf = (commit) => [
 	"apps",
@@ -33428,7 +33456,8 @@ var COMMANDS = {
 		const out = outFolder();
 		if (values.previous === void 0 !== values.first) fail("Use --previous with what is published now, or --first");
 		const previous = values.previous;
-		const keys = env("MARKET_SIGNING_KEY").match(/-----BEGIN PRIVATE KEY-----[\s\S]+?-----END PRIVATE KEY-----/g) ?? fail("MARKET_SIGNING_KEY is not a private key");
+		canSign();
+		const keys = readMarketKeys(env("MARKET_SIGNING_KEY")) ?? fail("MARKET_SIGNING_KEY is not a whole key: save all of the file that keygen wrote");
 		const { market, packages, kept, problems } = buildMarket({
 			files: filesOf("HEAD"),
 			previous: previous === void 0 ? void 0 : fs.readFileSync(path.join(previous, MARKET_FILE), "utf8"),
@@ -33452,16 +33481,14 @@ var COMMANDS = {
 	},
 	keygen: () => {
 		const file = target ?? fail("Say where to write the private key");
-		const { privateKey } = generateKeyPairSync("ed25519");
-		const pem = privateKey.export({
-			type: "pkcs8",
-			format: "pem"
-		}).toString();
-		fs.writeFileSync(file, pem, {
+		canSign();
+		const key = createMarketKey();
+		fs.writeFileSync(file, key, {
 			mode: 384,
 			flag: "wx"
 		});
-		console.log(`The private key is in ${file}. Save it as the secret MARKET_SIGNING_KEY of the market repository, keep a copy somewhere safe, and delete the file.\n\nThe public key, for Snippai:\n${publicKeyOf(pem)}`);
+		fs.writeFileSync(`${file}.pub`, `${publicKeyOf(key)}\n`);
+		console.log(`The private key is in ${file}. Save it as the secret MARKET_SIGNING_KEY of the market repository, keep a copy somewhere safe, and delete the file.\nThe public key, for Snippai, is in ${file}.pub.`);
 	}
 };
 var run = command && Object.hasOwn(COMMANDS, command) ? COMMANDS[command] : void 0;
