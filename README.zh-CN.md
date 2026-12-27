@@ -25,22 +25,23 @@
    { "github": [1234567] }
    ```
 
-4. 提交到本地，然后自行检查。需要 Node.js 20 或更高版本：
+4. 提交到本地，然后自行检查。需要 Node.js 22.2 或更高版本。
 
    ```bash
    node tools/market.mjs check
    ```
 
-5. 发起 Pull Request。检查结果会显示在评论中，每次推送后都会重新检查。
+5. 发起 Pull Request。列出代码、字体和素材的许可证，包括第三方文件，并随应用附上许可要求的声明和文件。勾选确认框，确认你有分发权，并同意 Snippai 打包、签名、托管和向用户提供更新。提交内容公开，可能会交给第三方 AI 服务审核。检查结果会显示在评论中，修改后会重新检查。
 
-每个应用在合并前都有人阅读。合并几分钟后，应用就会出现在市场中。
+每个应用在合并前都由维护者审核，部署成功后才会出现在市场中。
 
 ### 检查内容
 
 - 清单有效，没有 Snippai 不认识的字段，清单中提到的文件都存在。
-- 应用不超过 500 个文件、50 MB，不含链接，也没有以点开头的文件。
+- 应用不超过 500 个文件，解压后最多 50 MiB，压缩后最多 20,000,000 字节，不含链接，也没有以点开头的文件。
 - 自带图标为 PNG 或 SVG，不超过 16 KB。
-- 更新时 `version` 必须比已发布的高。
+- `version` 共三段，每段 1 至 6 位数字，不带前导零。必须高于这个 id 发布过的所有版本，下架后也不能重用旧版本号。
+- 每条网络规则最多 200 个字符。新增权限、设置类型或运行方式时必须提高 `sdk`，让旧客户端保留最后一个兼容版本。
 
 ### 需要重点审核的情况
 
@@ -53,42 +54,50 @@
 
 ### 更新和下架
 
-修改文件并提高 `version`，再发起 Pull Request。如果没有申请新的权限，Snippai 会自动安装更新；否则会先告诉用户新增了什么，由用户决定。
+修改文件并提高 `version`，再发起 Pull Request。如果没有申请新的权限，Snippai 会自动安装更新。更新若新增读取文件夹或自动处理另一种输入的权限，会先等用户确认。要读取原有文件还需用户重新选择文件夹。截图和录屏的开关相互独立，默认关闭。
 
-要下架应用，请删除它的文件夹，并保留 `author.json`。已经安装的用户可以继续使用。
+要下架应用，请删除它的文件夹，并保留 `author.json`。已经安装的用户可以继续使用，公开投稿和发布记录也会保留。
 
-要让其他人也能发布你的应用，请把对方的账号编号加入 `author.json`。
+要让其他人也能发布你的应用，请把对方的账号编号加入 `author.json`。作者变更会提示审核人，应用保留原有 id 和用户授权。
 
 ## 维护者
 
-### 首次设置
+### 准备测试版
 
-1. 在自己的电脑上运行 `node tools/market.mjs keygen market-key.pem`（需要 Node.js 24.6 或更高版本）。私钥写入 `market-key.pem`，公钥写入 `market-key.pem.pub`。请妥善备份私钥：丢失后，已安装的 Snippai 将无法接受新的列表。
-2. 在 **Settings → Environments** 中创建 `market`，只允许 `main` 分支使用，并把私钥（`market-key.pem` 的全部内容）保存为密钥 `MARKET_SIGNING_KEY`，然后删除该文件。
-3. 把公钥写入 Snippai（`src/main/apps/marketSignature.ts` 中的 `MARKET_KEYS`）。
-4. 把维护者的账号编号加入 `market.json` 的 `maintainers`。
-5. 保护 `main` 分支：只能通过 Pull Request 修改，需要一人批准，有新提交时批准失效，并要求 **check** 检查通过。
-6. 如需 AI 审核，请添加变量 `REVIEW_API_URL`（兼容 OpenAI 的接口，写到 `/v1`）和 `REVIEW_MODEL`，以及密钥 `REVIEW_API_KEY`。不设置时，其他检查照常运行。
-7. 推送到 `main`。**Publish** 首次运行后，为 `gh-pages` 分支打开 GitHub Pages。
+签名需要 Node.js 24.6 或更高版本。运行 `node tools/rehearse.mjs` 可以用临时密钥在本地演练。正式设置时，在可信的离线电脑上，进入干净的仓库副本，把两把不同的密钥生成到仓库外。
 
-### 审核
+```bash
+node tools/market.mjs keygen ../root.pem
+node tools/market.mjs keygen ../daily.pem
+node tools/market.mjs keys --root ../root.pem --key ../daily.pem.pub
+```
 
-Pull Request 下的评论会列出错误、需要重点查看的内容和模型的意见，有这类内容的会带上 **look closely** 标签。模型读到的内容由作者编写，所以它的意见只供参考。对于既能读取记录又使用网络的应用，必须亲自读过代码才能合并。
+1. 主私钥只用来授权日常密钥，离线备份两份。把 `root.pem.pub` 的内容写入 Snippai 开发分支的 `MARKET_ROOTS`，再用这个分支重新生成市场工具。密钥设置产生的文件只提交 `keys.json`。授权和市场列表都要求 Ed25519 和 ML-DSA-65 两个签名同时通过。
+2. 在 **Settings → Environments** 中创建 `market`，仅允许 `main` 使用。把日常私钥文件的完整内容保存为环境密钥 `MARKET_SIGNING_KEY`。主私钥绝不能上传到 GitHub。在 **Settings → Pages** 中将 Source 设为 **GitHub Actions**。
+3. 把维护者的数字账号编号加入 `market.json` 的 `maintainers`。保护 `main`，要求通过 PR 合并、至少一人批准、推送新提交后重新批准，并要求 **check** 通过。作者变更、能读取本地内容又能联网的应用都要人工审核。可选的 AI 审核使用变量 `REVIEW_API_URL`、`REVIEW_MODEL` 和密钥 `REVIEW_API_KEY`，结果仅供参考。
+4. 仅在全新市场首次发布时，手动在 `main` 上运行 **Publish** 并勾选 `first`。如果已发布过的 `gh-pages` 丢失，应恢复最后可信的签名记录，重新初始化会丢失版本历史。全新仓库没有授权文件时只做演练。
+5. 开放入口前，用同一个测试版验证错误投稿被拒、修正后通过、连续发布两版、自动更新保留数据、停用、轮换日常密钥和单个地址失效。
 
-### 停用应用
+### 更换日常密钥
 
-把应用加入 `blocked.json`，几小时内所有电脑上的 Snippai 都会停止运行它：
+在有最新 `keys.json` 的可信副本上离线运行 `node tools/market.mjs rotate ../root.pem ../next.pem`，工具会生成新密钥并提高授权编号。用 `next.pem` 的内容替换 `MARKET_SIGNING_KEY`，提交新的 `keys.json`。用户下次成功刷新就会切换，无需更新软件。
+
+如果日常密钥泄露，发布前先逐一核对 `gh-pages` 提交和 Actions 运行记录。发现可疑提交时，先恢复最后可信的发布状态。主密钥丢失或泄露则需要发布新版 Snippai。
+
+### 运行和维护
+
+- 在 GitHub 以外独立托管 `gh-pages` 的内容，把 HTTPS 地址加入测试版。不要将该域名绑定到 GitHub Pages。后续可在 `market.json` 的 `bases` 中增补地址。客户端同时查询所有地址，包括 GitHub Pages 和 jsDelivr，优先选择验签通过的最新授权和列表。迁移期间保留旧地址。
+- **Publish** 向 `gh-pages` 追加发布记录，通过 Pages 部署，对比线上文件和刚签名的文件，再请求 jsDelivr 刷新缓存。列表达到 10 MB 或站点达到 100 MB 时检查告警。即使其他更新已部署，也要处理被拒发的应用。退出列表的包保留 30 天，停用的包在部署后立即从站点移除。Git 历史仍会保留。
+- 检查每周续签是否成功。列表超过 60 天没有重新签名时，Snippai 提示用户并暂停自动更新，已安装的应用和手动安装、更新仍可用。
+
+### 停用有害版本
+
+修改 `blocked.json`，准确填写已发布的 id。省略 `versions` 会停用全部版本。
 
 ```json
 [{ "id": "ann.rates", "versions": ["1.2.0"], "why": { "en": "It sent captures to another server.", "zh": "它会把截图发送到其他服务器。" } }]
 ```
 
-省略 `versions` 则停用所有版本。如果市场中有更高的版本，Snippai 会提示用户更新。
+联网的 Snippai 通常会在几小时内停止运行被停用的市场版本，关闭自动更新也会收到名单。官方应用退回自带版本，从文件安装的副本不受影响。
 
-### 更换地址或密钥
-
-- **更换地址**：把新地址加入 `market.json` 的 `bases`，旧地址保留到大多数用户都获取过新列表为止。
-- **密钥的组成**：一把密钥包含 Ed25519 和 ML-DSA-65 两部分，两者的签名都通过，Snippai 才接受列表。ML-DSA-65 能抵御量子计算机，Ed25519 经受过更长时间的检验。
-- **更换密钥**：把两个私钥依次写入 `MARKET_SIGNING_KEY`，并在新版 Snippai 中加入两个公钥。等到没有人使用只认识旧公钥的版本后，再移除旧密钥。
-
-`tools/market.mjs` 由 Snippai 的代码生成，请勿在此修改。
+`tools/market.mjs` 由 Snippai 生成，请在源仓库中修改。

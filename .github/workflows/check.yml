@@ -5,7 +5,7 @@ name: Check
 
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
@@ -23,20 +23,31 @@ jobs:
       PULL_REQUEST: ${{ github.event.pull_request.number }}
       SUBMITTED: ${{ github.event.pull_request.head.sha }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
           persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 24
 
       - name: Fetch what was submitted
         run: git fetch --no-tags --no-recurse-submodules origin "+refs/pull/${PULL_REQUEST}/head:refs/submitted"
 
       - name: Check it
         env:
+          REQUIRE_AUTHORIZATION: 'true'
           ACCOUNT_ID: ${{ github.event.pull_request.user.id }}
           ACCOUNT_LOGIN: ${{ github.event.pull_request.user.login }}
-        run: node tools/market.mjs check --base HEAD --head "$SUBMITTED" --out "$RUNNER_TEMP/result"
+        run: |
+          set --
+          if git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+            git show refs/remotes/origin/gh-pages:market-1.json > "$RUNNER_TEMP/published.json"
+            set -- --published "$RUNNER_TEMP/published.json"
+          fi
+          node tools/market.mjs check --base HEAD --head "$SUBMITTED" "$@" --out "$RUNNER_TEMP/result"
 
       - name: Have a model read it
         if: vars.REVIEW_API_URL != ''

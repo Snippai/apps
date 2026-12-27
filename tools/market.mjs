@@ -16,7 +16,7 @@ var __exportAll = (all, no_symbols) => {
 	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
 	return target;
 };
-// node_modules/zod/v4/core/util.js
+// ../deps/node_modules/zod/v4/core/util.js
 function getEnumValues(entries) {
 	const numericValues = Object.values(entries).filter((v) => typeof v === "number");
 	return Object.entries(entries).filter(([k, _]) => numericValues.indexOf(+k) === -1).map(([_, v]) => v);
@@ -582,7 +582,7 @@ function constantCatch(value) {
 	fn[CONSTANT_CATCH] = true;
 	return fn;
 }
-// node_modules/zod/v4/core/core.js
+// ../deps/node_modules/zod/v4/core/core.js
 var _a$1;
 var _zodDesc = {
 	value: void 0,
@@ -688,7 +688,7 @@ function config(newConfig) {
 	if (newConfig) Object.assign(globalConfig, newConfig);
 	return globalConfig;
 }
-// node_modules/zod/v4/core/errors.js
+// ../deps/node_modules/zod/v4/core/errors.js
 function _getMessage() {
 	const internals = this._zod;
 	internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -856,7 +856,7 @@ function prettifyError(error) {
 	}
 	return lines.join("\n");
 }
-// node_modules/zod/v4/core/parse.js
+// ../deps/node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
 	return {
 		callee: params?.callee ?? callee,
@@ -1060,7 +1060,7 @@ var _safeEncodeAsync = (_Err) => async (schema, value, _ctx) => {
 var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
 	return _safeParseAsync(_Err)(schema, value, _ctx);
 };
-// node_modules/zod/v4/core/regexes.js
+// ../deps/node_modules/zod/v4/core/regexes.js
 var regexes_exports = /* @__PURE__ */ __exportAll({
 	anyString: () => anyString,
 	base64: () => base64$1,
@@ -1248,7 +1248,7 @@ var sha384_base64url = /*@__PURE__*/ fixedBase64url(64);
 var sha512_hex = /^[0-9a-fA-F]{128}$/;
 var sha512_base64 = /*@__PURE__*/ fixedBase64(86, "==");
 var sha512_base64url = /*@__PURE__*/ fixedBase64url(86);
-// node_modules/zod/v4/core/checks.js
+// ../deps/node_modules/zod/v4/core/checks.js
 var $ZodCheck = /*@__PURE__*/ $constructor("$ZodCheck", (inst, def) => {
 	var _a;
 	inst._zod ?? (inst._zod = {});
@@ -1695,7 +1695,7 @@ var $ZodCheckOverwrite = /*@__PURE__*/ $constructor("$ZodCheckOverwrite", (inst,
 		payload.value = def.tx(payload.value);
 	};
 });
-// node_modules/zod/v4/core/doc.js
+// ../deps/node_modules/zod/v4/core/doc.js
 var Doc = class {
 	constructor(args = [], closed = {}) {
 		this.content = [];
@@ -1728,13 +1728,13 @@ var Doc = class {
 		return new F(...Object.keys(this.closed), `return function (${this.args.join(", ")}) {\n${content.join("\n")}\n};`)(...Object.values(this.closed));
 	}
 };
-// node_modules/zod/v4/core/versions.js
+// ../deps/node_modules/zod/v4/core/versions.js
 var version = {
 	major: 4,
 	minor: 6,
 	patch: 7
 };
-// node_modules/zod/v4/core/schemas.js
+// ../deps/node_modules/zod/v4/core/schemas.js
 var $ZodType = /*@__PURE__*/ $constructor("$ZodType", (inst, def) => {
 	var _a;
 	inst ?? (inst = {});
@@ -3900,7 +3900,7 @@ function handleRefineResult(result, payload, input, inst) {
 		payload.issues.push(issue(_iss));
 	}
 }
-// node_modules/zod/v4/core/memoizer.js
+// ../deps/node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError = class extends Error {
 	constructor() {
 		super(`Cannot parse a reference cycle that closes through a transform`);
@@ -4152,7 +4152,7 @@ function isBackEdge(ctx, value) {
 	const backEdges = ctx[STATE]?.backEdges;
 	return backEdges !== void 0 && isRef(value) && backEdges.has(value);
 }
-// node_modules/zod/v4/locales/en.js
+// ../deps/node_modules/zod/v4/locales/en.js
 var error = () => {
 	const Sizable = {
 		string: {
@@ -4259,7 +4259,7 @@ var error = () => {
 function en_default() {
 	return { localeError: error() };
 }
-// node_modules/zod/v4/core/registries.js
+// ../deps/node_modules/zod/v4/core/registries.js
 var _a;
 var $ZodRegistry = class {
 	constructor() {
@@ -4305,7 +4305,7 @@ function registry() {
 }
 (_a = globalThis).__zod_globalRegistry ?? (_a.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
-// node_modules/zod/v4/core/api.js
+// ../deps/node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
 	if (def.checks) def.checks = [...def.checks];
 	return def;
@@ -5143,7 +5143,7 @@ function _stringFormat(Class, format, fnOrRegex, _params = {}) {
 	if (fnOrRegex instanceof RegExp) def.pattern = fnOrRegex;
 	return new Class(def);
 }
-// node_modules/zod/v4/core/to-json-schema.js
+// ../deps/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
 	for (const source of sources) for (const key of Reflect.ownKeys(source)) if (Object.prototype.propertyIsEnumerable.call(source, key)) assignProp(target, key, source[key]);
 	return target;
@@ -5586,7 +5586,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
 	extractDefs(ctx, schema);
 	return finalize(ctx, schema);
 };
-// node_modules/zod/v4/core/json-schema-processors.js
+// ../deps/node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value) => {
 	if (agg[key] === void 0 || value > agg[key]) agg[key] = value;
 };
@@ -6231,7 +6231,7 @@ function toJSONSchema(input, params) {
 	extractDefs(ctx, input);
 	return finalize(ctx, input);
 }
-// node_modules/zod/v4/classic/checks.js
+// ../deps/node_modules/zod/v4/classic/checks.js
 var checks_exports = /* @__PURE__ */ __exportAll({
 	endsWith: () => _endsWith,
 	gt: () => _gt,
@@ -6264,7 +6264,7 @@ var checks_exports = /* @__PURE__ */ __exportAll({
 	trim: () => _trim,
 	uppercase: () => _uppercase
 });
-// node_modules/zod/v4/classic/errors.js
+// ../deps/node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
 	Object.defineProperty(proto, key, {
@@ -6314,7 +6314,7 @@ var initializer = (inst, issues) => {
 };
 var ZodError = /*@__PURE__*/ $constructor("ZodError", initializer);
 var ZodRealError = /*@__PURE__*/ $constructor("ZodError", initializer, void 0, { Parent: Error });
-// node_modules/zod/v4/classic/parse.js
+// ../deps/node_modules/zod/v4/classic/parse.js
 var parse$1 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -6327,7 +6327,7 @@ var safeEncode = /* @__PURE__ */ _safeEncode(ZodRealError);
 var safeDecode = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
-// node_modules/zod/v4/classic/schemas.js
+// ../deps/node_modules/zod/v4/classic/schemas.js
 var schemas_exports = /* @__PURE__ */ __exportAll({
 	ZodAny: () => ZodAny,
 	ZodArray: () => ZodArray,
@@ -7942,7 +7942,7 @@ function preprocess(fn, schema) {
 		out: schema
 	});
 }
-// node_modules/zod/v4/classic/iso.js
+// ../deps/node_modules/zod/v4/classic/iso.js
 var iso_exports = /* @__PURE__ */ __exportAll({
 	ZodISODate: () => ZodISODate,
 	ZodISODateTime: () => ZodISODateTime,
@@ -7965,7 +7965,7 @@ function time(params) {
 function duration(params) {
 	return /* @__PURE__ */ _isoDuration(ZodISODuration, params);
 }
-// node_modules/zod/v4/classic/from-json-schema.js
+// ../deps/node_modules/zod/v4/classic/from-json-schema.js
 var z = {
 	...schemas_exports,
 	...checks_exports,
@@ -8555,6 +8555,8 @@ var isRecord = (value) => typeof value === "object" && value !== null && !Array.
 * kinds to forge one: Ed25519 falls to a quantum computer, ML-DSA-65 is made
 * to withstand one but is young.
 */
+/** Pin offline public roots only after the launch drill. While empty the market stays hidden. */
+var MARKET_ROOTS = [];
 var signedFile = object({
 	/** The market as JSON: a text, so that what is checked is exactly what is read. */
 	signed: string(),
@@ -8562,7 +8564,7 @@ var signedFile = object({
 	signatures: array(string()).min(1).max(10)
 });
 /** Said with everything that is signed, so that it counts for nothing else. */
-var bytesOf = (signed) => Buffer.from(`snippai-market-1\n${signed}`);
+var bytesOf = (signed, kind) => Buffer.from((kind === "list" ? "snippai-market-1\n" : "snippai-market-keys-1\n") + signed);
 var blocksOf = (text) => text.match(/-----BEGIN PRIVATE KEY-----[\s\S]+?-----END PRIVATE KEY-----/g) ?? [];
 var privatePartsOf = (privateKey) => blocksOf(privateKey).map((pem) => createPrivateKey(pem));
 /** A new private key: its parts as PEM, one after the other. */
@@ -8582,12 +8584,14 @@ var publicKeyOf = (privateKey) => privatePartsOf(privateKey).map((part) => creat
 	type: "spki",
 	format: "der"
 }).toString("base64")).join(".");
-var signMarket = (signed, privateKeys) => JSON.stringify({
+var signaturesOf = (signed, keys, kind) => keys.flatMap(privatePartsOf).map((part) => sign(null, bytesOf(signed, kind), part).toString("base64"));
+var signMarket = (signed, privateKeys, authorization) => JSON.stringify({
+	...authorization && { keys: JSON.parse(authorization) },
 	signed,
-	signatures: privateKeys.flatMap(privatePartsOf).map((part) => sign(null, bytesOf(signed), part).toString("base64"))
+	signatures: signaturesOf(signed, privateKeys, "list")
 });
 /** What was signed with every part of one of the keys; null when nothing was. */
-var readSigned = (text, publicKeys) => {
+var readSigned = (text, publicKeys, kind = "list") => {
 	let json;
 	try {
 		json = JSON.parse(text);
@@ -8596,7 +8600,7 @@ var readSigned = (text, publicKeys) => {
 	}
 	const file = parseOrNull(signedFile, json);
 	if (!file) return null;
-	const bytes = bytesOf(file.signed);
+	const bytes = bytesOf(file.signed, kind);
 	const hasSigned = (part) => {
 		const publicKey = createPublicKey({
 			key: Buffer.from(part, "base64"),
@@ -8605,7 +8609,64 @@ var readSigned = (text, publicKeys) => {
 		});
 		return file.signatures.some((signature) => verify(null, bytes, publicKey, Buffer.from(signature, "base64")));
 	};
-	return publicKeys.some((key) => key.split(".").every(hasSigned)) ? file.signed : null;
+	try {
+		return publicKeys.some((key) => key.split(".").every(hasSigned)) ? file.signed : null;
+	} catch {
+		return null;
+	}
+};
+var daily = strictObject({
+	number: number().int().positive(),
+	keys: array(string().max(8192)).min(1).max(5)
+});
+var isMarketKey = (key) => {
+	try {
+		return key.split(".").map((part) => createPublicKey({
+			key: Buffer.from(part, "base64"),
+			format: "der",
+			type: "spki"
+		}).asymmetricKeyType).join() === "ed25519,ml-dsa-65";
+	} catch {
+		return false;
+	}
+};
+/** Only the offline tool signs an authorization. */
+var authorizeMarketKey = (root, publicKeys, number) => {
+	const keys = typeof publicKeys === "string" ? [publicKeys] : publicKeys;
+	if (!isMarketKey(publicKeyOf(root)) || !keys.every(isMarketKey) || keys.includes(publicKeyOf(root)) || new Set(keys).size !== keys.length) throw new Error("Use distinct, complete root and daily keys");
+	const signed = JSON.stringify(daily.parse({
+		number,
+		keys
+	}));
+	return JSON.stringify({
+		signed,
+		signatures: signaturesOf(signed, [root], "keys")
+	});
+};
+var readAuthorization = (authorization, roots) => {
+	const signed = readSigned(authorization, roots.filter(isMarketKey), "keys");
+	if (!signed) return null;
+	try {
+		const value = parseOrNull(daily, JSON.parse(signed));
+		return value && value.keys.every((key) => isMarketKey(key) && !roots.includes(key)) ? value : null;
+	} catch {
+		return null;
+	}
+};
+/** The generation comes exclusively from the offline signature. A daily key cannot advance it. */
+var readAuthorizedMarket = (text, roots) => {
+	try {
+		const grant = readAuthorization(JSON.stringify(JSON.parse(text).keys), roots);
+		if (!grant) return null;
+		const signed = readSigned(text, grant.keys);
+		return signed === null ? null : {
+			signed,
+			generation: grant.number,
+			key: grant.keys.join(",")
+		};
+	} catch {
+		return null;
+	}
 };
 /** A formula that cannot be read; the message names the place for whoever wrote it. */
 var CalcError = class extends Error {};
@@ -8901,7 +8962,7 @@ var APP_COLORS = Object.keys({
 	orange: "#A56329",
 	ink: "#3B4860"
 });
-// node_modules/tldts-core/dist/es6/src/domain.js
+// ../deps/node_modules/tldts-core/dist/es6/src/domain.js
 /**
 * Check if `vhost` is a valid suffix of `hostname` (top-domain)
 *
@@ -8939,7 +9000,7 @@ function getDomain$1(suffix, hostname, options) {
 	if (suffix.length === hostname.length - numberOfLeadingDots) return null;
 	return extractDomainWithSuffix(hostname, suffix);
 }
-// node_modules/tldts-core/dist/es6/src/domain-without-suffix.js
+// ../deps/node_modules/tldts-core/dist/es6/src/domain-without-suffix.js
 /**
 * Return the part of domain without suffix.
 *
@@ -8948,14 +9009,23 @@ function getDomain$1(suffix, hostname, options) {
 function getDomainWithoutSuffix(domain, suffix) {
 	return domain.slice(0, -suffix.length - 1);
 }
-// node_modules/tldts-core/dist/es6/src/extract-hostname.js
+// ../deps/node_modules/tldts-core/dist/es6/src/extract-hostname.js
+var charCodeAt$1 = String.prototype.charCodeAt;
 /**
 * Matches an ASCII tab (U+0009) or newline (U+000A / U+000D). The WHATWG URL
 * parser strips these before parsing; we only allocate a cleaned copy (and
 * re-parse) on the rare input that actually contains one.
 */
 var CONTROL_CHARS = /[\t\n\r]/g;
+var HAS_CONTROL_CHAR = /[\t\n\r]/;
+/**
+* Matches a forbidden domain code point
+* (https://url.spec.whatwg.org/#forbidden-domain-code-point): a C0 control,
+* space, '#', '%', '/', ':', '<', '>', '?', '@', '[', '\', ']', '^', '|' or DEL.
+*/
+var FORBIDDEN_DOMAIN_CHAR = /[\x00-\x20#%/:<>?@[\\\]^|\x7f]/;
 var extractedHostnameValidated = false;
+var extractedBracketedHost = false;
 /**
 * True if char `code` is a valid hostname character. This is the per-char half
 * of `is-valid.ts`'s `isValidAscii` (a-z, 0-9, > U+007F) PLUS three additions:
@@ -8969,6 +9039,50 @@ function isValidHostnameChar(code) {
 	return code >= 97 && code <= 122 || code >= 48 && code <= 57 || code > 127 || code >= 65 && code <= 90 || code === 45 || code === 95;
 }
 /**
+* No hostname in `url`, unless a tab or newline, which browsers remove before
+* anything else, hides one ("sc:\t//host", "/\t/host"): `url` is then read
+* again without them. Only reached on inputs without a host.
+*/
+function noHostname(url, urlIsValidHostname, validate) {
+	return HAS_CONTROL_CHAR.test(url) ? extractHostname(url.replace(CONTROL_CHARS, ""), urlIsValidHostname, validate) : null;
+}
+/**
+* True if char `code` may follow the first letter of a scheme: an ASCII letter,
+* a digit, '+', '-' or '.' (https://url.spec.whatwg.org/#scheme-state).
+*/
+function isSchemeChar(code) {
+	return (code | 32) >= 97 && (code | 32) <= 122 || code >= 48 && code <= 57 || code === 46 || code === 45 || code === 43;
+}
+/**
+* `hostname` percent-decoded as browsers decode the host of a special URL,
+* lower-cased and without trailing dots, or null where they find no valid host:
+* bytes that are no UTF-8 ("%FF"), a '%' not followed by two hexadecimal digits
+* ("%zz"), and characters forbidden in a domain once decoded ("%2F", "%3A",
+* "%5B::1%5D"). https://url.spec.whatwg.org/#concept-host-parser
+*/
+function decodeHostname(hostname) {
+	let decoded;
+	try {
+		decoded = decodeURIComponent(hostname);
+	} catch (_a) {
+		return null;
+	}
+	if (FORBIDDEN_DOMAIN_CHAR.test(decoded)) return null;
+	let end = decoded.length;
+	while (end > 1 && charCodeAt$1.call(decoded, end - 1) === 46) end -= 1;
+	return decoded.slice(0, end).toLowerCase();
+}
+/**
+* True if `url.slice(start, end)` is a scheme, as browsers read one: an ASCII
+* letter, then scheme characters.
+*/
+function isScheme(url, start, end) {
+	const first = charCodeAt$1.call(url, start) | 32;
+	if (start === end || first < 97 || first > 122) return false;
+	for (let i = start + 1; i < end; i += 1) if (!isSchemeChar(charCodeAt$1.call(url, i))) return false;
+	return true;
+}
+/**
 * Classify scheme `url.slice(schemeStart, colonIndex)` as a WHATWG special
 * scheme without allocating a substring (case-insensitive via `| 32`).
 * Special schemes: ftp, file, http, https, ws, wss
@@ -8979,22 +9093,22 @@ function isValidHostnameChar(code) {
 */
 function getSpecialScheme(url, schemeStart, colonIndex) {
 	const length = colonIndex - schemeStart;
-	const c0 = url.charCodeAt(schemeStart) | 32;
-	if (length === 2) return c0 === 119 && (url.charCodeAt(schemeStart + 1) | 32) === 115 ? 1 : 0;
+	const c0 = charCodeAt$1.call(url, schemeStart) | 32;
+	if (length === 2) return c0 === 119 && (charCodeAt$1.call(url, schemeStart + 1) | 32) === 115 ? 1 : 0;
 	else if (length === 3) {
-		const c1 = url.charCodeAt(schemeStart + 1) | 32;
-		const c2 = url.charCodeAt(schemeStart + 2) | 32;
+		const c1 = charCodeAt$1.call(url, schemeStart + 1) | 32;
+		const c2 = charCodeAt$1.call(url, schemeStart + 2) | 32;
 		if (c0 === 119 && c1 === 115 && c2 === 115) return 1;
 		if (c0 === 102 && c1 === 116 && c2 === 112) return 1;
 		return 0;
 	} else if (length === 4) {
-		const c1 = url.charCodeAt(schemeStart + 1) | 32;
-		const c2 = url.charCodeAt(schemeStart + 2) | 32;
-		const c3 = url.charCodeAt(schemeStart + 3) | 32;
+		const c1 = charCodeAt$1.call(url, schemeStart + 1) | 32;
+		const c2 = charCodeAt$1.call(url, schemeStart + 2) | 32;
+		const c3 = charCodeAt$1.call(url, schemeStart + 3) | 32;
 		if (c0 === 104 && c1 === 116 && c2 === 116 && c3 === 112) return 1;
 		if (c0 === 102 && c1 === 105 && c2 === 108 && c3 === 101) return 2;
 		return 0;
-	} else if (length === 5) return c0 === 104 && (url.charCodeAt(schemeStart + 1) | 32) === 116 && (url.charCodeAt(schemeStart + 2) | 32) === 116 && (url.charCodeAt(schemeStart + 3) | 32) === 112 && (url.charCodeAt(schemeStart + 4) | 32) === 115 ? 1 : 0;
+	} else if (length === 5) return c0 === 104 && (charCodeAt$1.call(url, schemeStart + 1) | 32) === 116 && (charCodeAt$1.call(url, schemeStart + 2) | 32) === 116 && (charCodeAt$1.call(url, schemeStart + 3) | 32) === 112 && (charCodeAt$1.call(url, schemeStart + 4) | 32) === 115 ? 1 : 0;
 	return 0;
 }
 /**
@@ -9016,56 +9130,65 @@ function extractHostname(url, urlIsValidHostname, validate = false) {
 	let start = 0;
 	let end = url.length;
 	let hasUpper = false;
+	let failedValidation = false;
 	let isSpecial = true;
 	extractedHostnameValidated = false;
+	extractedBracketedHost = false;
 	if (!urlIsValidHostname) {
-		while (start < url.length && url.charCodeAt(start) <= 32) start += 1;
-		if (url.charCodeAt(start + 4) === 58 && (url.charCodeAt(start) | 32) === 100 && (url.charCodeAt(start + 1) | 32) === 97 && (url.charCodeAt(start + 2) | 32) === 116 && (url.charCodeAt(start + 3) | 32) === 97 || url.charCodeAt(start + 10) === 58 && (url.charCodeAt(start) | 32) === 106 && (url.charCodeAt(start + 1) | 32) === 97 && (url.charCodeAt(start + 2) | 32) === 118 && (url.charCodeAt(start + 3) | 32) === 97 && (url.charCodeAt(start + 4) | 32) === 115 && (url.charCodeAt(start + 5) | 32) === 99 && (url.charCodeAt(start + 6) | 32) === 114 && (url.charCodeAt(start + 7) | 32) === 105 && (url.charCodeAt(start + 8) | 32) === 112 && (url.charCodeAt(start + 9) | 32) === 116) return null;
-		while (end > start + 1 && url.charCodeAt(end - 1) <= 32) end -= 1;
-		if ((url.charCodeAt(start) === 47 || url.charCodeAt(start) === 92) && (url.charCodeAt(start + 1) === 47 || url.charCodeAt(start + 1) === 92)) start += 2;
-		else {
-			let indexOfProtocol = url.indexOf(":/", start);
+		while (start < url.length && charCodeAt$1.call(url, start) <= 32) start += 1;
+		if (charCodeAt$1.call(url, start + 4) === 58 && (charCodeAt$1.call(url, start) | 32) === 100 && (charCodeAt$1.call(url, start + 1) | 32) === 97 && (charCodeAt$1.call(url, start + 2) | 32) === 116 && (charCodeAt$1.call(url, start + 3) | 32) === 97 || charCodeAt$1.call(url, start + 10) === 58 && (charCodeAt$1.call(url, start) | 32) === 106 && (charCodeAt$1.call(url, start + 1) | 32) === 97 && (charCodeAt$1.call(url, start + 2) | 32) === 118 && (charCodeAt$1.call(url, start + 3) | 32) === 97 && (charCodeAt$1.call(url, start + 4) | 32) === 115 && (charCodeAt$1.call(url, start + 5) | 32) === 99 && (charCodeAt$1.call(url, start + 6) | 32) === 114 && (charCodeAt$1.call(url, start + 7) | 32) === 105 && (charCodeAt$1.call(url, start + 8) | 32) === 112 && (charCodeAt$1.call(url, start + 9) | 32) === 116) return null;
+		while (end > start + 1 && charCodeAt$1.call(url, end - 1) <= 32) end -= 1;
+		if ((charCodeAt$1.call(url, start) === 47 || charCodeAt$1.call(url, start) === 92) && (charCodeAt$1.call(url, start + 1) === 47 || charCodeAt$1.call(url, start + 1) === 92)) {
+			start += 2;
+			while (charCodeAt$1.call(url, start) === 47 || charCodeAt$1.call(url, start) === 92) start += 1;
+		} else {
+			let indexOfProtocol = charCodeAt$1.call(url, start + 4) === 115 ? start + 5 : start + 4;
+			if (charCodeAt$1.call(url, start) !== 104 || charCodeAt$1.call(url, start + 1) !== 116 || charCodeAt$1.call(url, start + 2) !== 116 || charCodeAt$1.call(url, start + 3) !== 112 || charCodeAt$1.call(url, indexOfProtocol) !== 58 || charCodeAt$1.call(url, indexOfProtocol + 1) !== 47) indexOfProtocol = url.indexOf(":/", start);
 			if (indexOfProtocol !== -1) {
 				const special = getSpecialScheme(url, start, indexOfProtocol);
 				if (special === 1) {
 					start = indexOfProtocol + 2;
-					while (url.charCodeAt(start) === 47 || url.charCodeAt(start) === 92) start += 1;
+					while (charCodeAt$1.call(url, start) === 47 || charCodeAt$1.call(url, start) === 92) start += 1;
 				} else if (special === 2) {
 					start = indexOfProtocol + 1;
 					let slashes = 0;
-					while ((url.charCodeAt(start) === 47 || url.charCodeAt(start) === 92) && slashes < 2) {
+					while ((charCodeAt$1.call(url, start) === 47 || charCodeAt$1.call(url, start) === 92) && slashes < 2) {
 						start += 1;
 						slashes += 1;
 					}
-					if (slashes < 2) return null;
-				} else {
+					if (slashes < 2) return noHostname(url, urlIsValidHostname, validate);
+				} else if (!isScheme(url, start, start + 1)) indexOfProtocol = -1;
+				else {
 					for (let i = start; i < indexOfProtocol; i += 1) {
-						const code = url.charCodeAt(i);
-						if (!((code | 32) >= 97 && (code | 32) <= 122 || code >= 48 && code <= 57 || code === 46 || code === 45 || code === 43)) {
+						const code = charCodeAt$1.call(url, i);
+						if (!isSchemeChar(code)) {
 							if (code === 9 || code === 10 || code === 13) return extractHostname(url.replace(CONTROL_CHARS, ""), urlIsValidHostname, validate);
-							for (let j = i; j < indexOfProtocol; j += 1) {
-								const c = url.charCodeAt(j);
-								if (c === 47 || c === 92 || c === 63 || c === 35) {
-									indexOfProtocol = -1;
-									break;
+							if (code === 58 && getSpecialScheme(url, start, i) !== 1) {
+								for (let j = i; j < indexOfProtocol; j += 1) {
+									const c = charCodeAt$1.call(url, j);
+									if (c === 47 || c === 92 || c === 63 || c === 35) {
+										indexOfProtocol = -1;
+										break;
+									}
 								}
+								if (indexOfProtocol !== -1) return noHostname(url, urlIsValidHostname, validate);
 							}
-							if (indexOfProtocol !== -1) return null;
+							indexOfProtocol = -1;
 							break;
 						}
 					}
 					if (indexOfProtocol !== -1) {
-						if (url.charCodeAt(indexOfProtocol + 2) === 47) {
+						if (charCodeAt$1.call(url, indexOfProtocol + 2) === 47) {
 							isSpecial = false;
 							start = indexOfProtocol + 3;
-						} else return null;
+						} else return noHostname(url, urlIsValidHostname, validate);
 					}
 				}
 			}
-			if (indexOfProtocol === -1 && url.charCodeAt(start) !== 91) {
+			if (indexOfProtocol === -1 && charCodeAt$1.call(url, start) !== 91) {
 				let indexOfColon = -1;
 				for (let i = start; i < end; i += 1) {
-					const code = url.charCodeAt(i);
+					const code = charCodeAt$1.call(url, i);
 					if (code === 9 || code === 10 || code === 13) return extractHostname(url.replace(CONTROL_CHARS, ""), urlIsValidHostname, validate);
 					if (code === 58) {
 						indexOfColon = i;
@@ -9074,9 +9197,10 @@ function extractHostname(url, urlIsValidHostname, validate = false) {
 					if (code === 47 || code === 92 || code === 63 || code === 35) break;
 				}
 				if (indexOfColon !== -1) {
+					const special = getSpecialScheme(url, start, indexOfColon);
 					let hasIdentifier = false;
-					for (let i = indexOfColon + 1; i < end; i += 1) {
-						const code = url.charCodeAt(i);
+					for (let i = special === 2 ? end : indexOfColon + 1; i < end; i += 1) {
+						const code = charCodeAt$1.call(url, i);
 						if (code === 47 || code === 92 || code === 63 || code === 35) break;
 						if (code === 64) {
 							hasIdentifier = true;
@@ -9084,10 +9208,10 @@ function extractHostname(url, urlIsValidHostname, validate = false) {
 						}
 					}
 					if (!hasIdentifier) {
-						let allDigits = true;
+						let allDigits = special === 0;
 						let i = indexOfColon + 1;
 						for (; i < end; i += 1) {
-							const code = url.charCodeAt(i);
+							const code = charCodeAt$1.call(url, i);
 							if (code === 47 || code === 92 || code === 63 || code === 35) break;
 							if (code < 48 || code > 57) {
 								allDigits = false;
@@ -9096,28 +9220,28 @@ function extractHostname(url, urlIsValidHostname, validate = false) {
 						}
 						if (i === indexOfColon + 1) allDigits = false;
 						if (!allDigits) {
-							const special = getSpecialScheme(url, start, indexOfColon);
 							if (special === 0) {
 								let isBareIpv6 = false;
 								for (let j = indexOfColon + 1; j < end; j += 1) {
-									const code = url.charCodeAt(j);
+									const code = charCodeAt$1.call(url, j);
 									if (code === 47 || code === 92 || code === 63 || code === 35) break;
 									if (code === 58) {
 										isBareIpv6 = true;
 										break;
 									}
 								}
-								if (!isBareIpv6) return null;
+								const next = charCodeAt$1.call(url, i);
+								if (!isBareIpv6 && (isScheme(url, start, indexOfColon) || i < end && next !== 47 && next !== 92 && next !== 63 && next !== 35)) return noHostname(url, urlIsValidHostname, validate);
 							} else {
 								start = indexOfColon + 1;
 								if (special === 2) {
 									let slashes = 0;
-									while ((url.charCodeAt(start) === 47 || url.charCodeAt(start) === 92) && slashes < 2) {
+									while ((charCodeAt$1.call(url, start) === 47 || charCodeAt$1.call(url, start) === 92) && slashes < 2) {
 										start += 1;
 										slashes += 1;
 									}
-									if (slashes < 2) return null;
-								} else while (url.charCodeAt(start) === 47 || url.charCodeAt(start) === 92) start += 1;
+									if (slashes < 2) return noHostname(url, urlIsValidHostname, validate);
+								} else while (charCodeAt$1.call(url, start) === 47 || charCodeAt$1.call(url, start) === 92) start += 1;
 							}
 						}
 					}
@@ -9125,7 +9249,6 @@ function extractHostname(url, urlIsValidHostname, validate = false) {
 			}
 		}
 		let indexOfIdentifier = -1;
-		let indexOfClosingBracket = -1;
 		let indexOfPort = -1;
 		let indexOfFirstColon = -1;
 		let hasControl = false;
@@ -9133,11 +9256,11 @@ function extractHostname(url, urlIsValidHostname, validate = false) {
 		let vLastDot = start - 1;
 		let vLastCode = -1;
 		if (validate && start < end) {
-			const c0 = url.charCodeAt(start);
+			const c0 = charCodeAt$1.call(url, start);
 			if (!(isValidHostnameChar(c0) || c0 === 46 || c0 === 95) || c0 === 45) vValid = false;
 		}
 		for (let i = start; i < end; i += 1) {
-			const code = url.charCodeAt(i);
+			const code = charCodeAt$1.call(url, i);
 			if (code < 64) {
 				if (code === 47 || code === 35 || code === 63) {
 					end = i;
@@ -9160,67 +9283,675 @@ function extractHostname(url, urlIsValidHostname, validate = false) {
 			} else if (code === 64) {
 				indexOfIdentifier = i;
 				indexOfFirstColon = -1;
-			} else if (code === 93) indexOfClosingBracket = i;
-			else if (code >= 65 && code <= 90) hasUpper = true;
+			} else if (code >= 65 && code <= 90) hasUpper = true;
 			else if (validate && !isValidHostnameChar(code)) vValid = false;
 			if (validate) vLastCode = code;
 		}
 		if (hasControl) return extractHostname(url.replace(CONTROL_CHARS, ""), urlIsValidHostname, validate);
 		if (indexOfIdentifier !== -1 && indexOfIdentifier >= start && indexOfIdentifier < end) start = indexOfIdentifier + 1;
-		if (url.charCodeAt(start) === 91) {
-			if (indexOfClosingBracket !== -1) return url.slice(start + 1, indexOfClosingBracket).toLowerCase();
+		if (charCodeAt$1.call(url, start) === 91) {
+			const closingBracket = url.indexOf("]", start);
+			if (closingBracket !== -1 && closingBracket < end && (closingBracket + 1 === end || charCodeAt$1.call(url, closingBracket + 1) === 58)) {
+				extractedBracketedHost = true;
+				return url.slice(start + 1, closingBracket).toLowerCase();
+			}
 			return null;
 		} else if (indexOfPort !== -1 && indexOfPort > start && indexOfPort < end && indexOfFirstColon === indexOfPort) end = indexOfPort;
-		if (start >= end) return null;
-		if (validate && vValid && indexOfIdentifier === -1 && indexOfPort === -1 && indexOfClosingBracket === -1 && url.charCodeAt(end - 1) !== 46 && end - start <= 255 && end - vLastDot - 1 <= 63 && vLastCode !== 45) extractedHostnameValidated = true;
+		if (start >= end) return noHostname(url, urlIsValidHostname, validate);
+		if (validate && vValid && indexOfIdentifier === -1 && indexOfPort === -1 && charCodeAt$1.call(url, end - 1) !== 46 && end - start <= 255 && end - vLastDot - 1 <= 63 && vLastCode !== 45) extractedHostnameValidated = true;
+		failedValidation = validate && !vValid;
 	}
-	while (end > start + 1 && url.charCodeAt(end - 1) === 46) end -= 1;
+	while (end > start + 1 && charCodeAt$1.call(url, end - 1) === 46) end -= 1;
 	const hostname = start !== 0 || end !== url.length ? url.slice(start, end) : url;
+	if (failedValidation && isSpecial && hostname.includes("%")) return decodeHostname(hostname);
 	if (hasUpper) return hostname.toLowerCase();
 	return hostname;
 }
-// node_modules/tldts-core/dist/es6/src/is-ip.js
+// ../deps/node_modules/tldts-core/dist/es6/src/ip-mapping.js
+var ipMappingFirst = /*#__PURE__*/ new Uint32Array([
+	170,
+	173,
+	178,
+	185,
+	739,
+	847,
+	4447,
+	6068,
+	6155,
+	7468,
+	7470,
+	7472,
+	7491,
+	7495,
+	7496,
+	7580,
+	7584,
+	8203,
+	8288,
+	8298,
+	8304,
+	8308,
+	8320,
+	8336,
+	8337,
+	8339,
+	8450,
+	8492,
+	8495,
+	8496,
+	8517,
+	8518,
+	8553,
+	8557,
+	8569,
+	8573,
+	9312,
+	9321,
+	9398,
+	9421,
+	9424,
+	9447,
+	9450,
+	12290,
+	12644,
+	12881,
+	12977,
+	13170,
+	13252,
+	13253,
+	13256,
+	42994,
+	42995,
+	64256,
+	65024,
+	65279,
+	65294,
+	65296,
+	65313,
+	65336,
+	65345,
+	65368,
+	65377,
+	65440,
+	113824,
+	117974,
+	117997,
+	118e3,
+	119155,
+	119808,
+	119831,
+	119834,
+	119857,
+	119860,
+	119883,
+	119886,
+	119909,
+	119912,
+	119935,
+	119938,
+	119961,
+	119964,
+	119966,
+	119987,
+	119990,
+	119995,
+	120013,
+	120016,
+	120039,
+	120042,
+	120065,
+	120068,
+	120071,
+	120091,
+	120094,
+	120117,
+	120120,
+	120123,
+	120143,
+	120146,
+	120169,
+	120172,
+	120195,
+	120198,
+	120221,
+	120224,
+	120247,
+	120250,
+	120273,
+	120276,
+	120299,
+	120302,
+	120325,
+	120328,
+	120351,
+	120354,
+	120377,
+	120380,
+	120403,
+	120406,
+	120429,
+	120432,
+	120455,
+	120458,
+	120481,
+	120782,
+	120792,
+	120802,
+	120812,
+	120822,
+	127275,
+	127277,
+	127280,
+	127303,
+	130032,
+	917760
+]);
+var ipMappingLast = /*#__PURE__*/ new Uint32Array([
+	170,
+	173,
+	179,
+	185,
+	739,
+	847,
+	4448,
+	6069,
+	6159,
+	7468,
+	7470,
+	7473,
+	7491,
+	7495,
+	7497,
+	7580,
+	7584,
+	8203,
+	8292,
+	8303,
+	8304,
+	8313,
+	8329,
+	8336,
+	8337,
+	8339,
+	8450,
+	8493,
+	8495,
+	8497,
+	8517,
+	8519,
+	8553,
+	8558,
+	8569,
+	8574,
+	9320,
+	9331,
+	9403,
+	9421,
+	9429,
+	9447,
+	9450,
+	12290,
+	12644,
+	12895,
+	12991,
+	13170,
+	13252,
+	13253,
+	13256,
+	42994,
+	42995,
+	64256,
+	65039,
+	65279,
+	65294,
+	65305,
+	65318,
+	65336,
+	65350,
+	65368,
+	65377,
+	65440,
+	113827,
+	117979,
+	117997,
+	118009,
+	119162,
+	119813,
+	119831,
+	119839,
+	119857,
+	119865,
+	119883,
+	119891,
+	119909,
+	119917,
+	119935,
+	119943,
+	119961,
+	119964,
+	119967,
+	119987,
+	119993,
+	119995,
+	120013,
+	120021,
+	120039,
+	120047,
+	120065,
+	120069,
+	120073,
+	120091,
+	120099,
+	120117,
+	120121,
+	120125,
+	120143,
+	120151,
+	120169,
+	120177,
+	120195,
+	120203,
+	120221,
+	120229,
+	120247,
+	120255,
+	120273,
+	120281,
+	120299,
+	120307,
+	120325,
+	120333,
+	120351,
+	120359,
+	120377,
+	120385,
+	120403,
+	120411,
+	120429,
+	120437,
+	120455,
+	120463,
+	120481,
+	120791,
+	120801,
+	120811,
+	120821,
+	120831,
+	127275,
+	127277,
+	127285,
+	127303,
+	130041,
+	917999
+]);
+var ipMappingValue = /*#__PURE__*/ new Uint16Array([
+	97,
+	0,
+	50,
+	49,
+	120,
+	0,
+	0,
+	0,
+	0,
+	97,
+	98,
+	100,
+	97,
+	98,
+	100,
+	99,
+	102,
+	0,
+	0,
+	0,
+	48,
+	52,
+	48,
+	97,
+	101,
+	120,
+	99,
+	98,
+	101,
+	101,
+	100,
+	100,
+	120,
+	99,
+	120,
+	99,
+	49,
+	1010,
+	97,
+	120,
+	97,
+	120,
+	48,
+	46,
+	0,
+	1021,
+	1036,
+	25697,
+	25443,
+	25444,
+	25698,
+	99,
+	102,
+	26214,
+	0,
+	0,
+	46,
+	48,
+	97,
+	120,
+	97,
+	120,
+	46,
+	0,
+	0,
+	97,
+	120,
+	48,
+	0,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	99,
+	120,
+	97,
+	102,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	100,
+	120,
+	97,
+	120,
+	97,
+	100,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	97,
+	120,
+	48,
+	48,
+	48,
+	48,
+	48,
+	99,
+	25444,
+	97,
+	120,
+	48,
+	0
+]);
+var ipMappingBlocks = /*#__PURE__*/ new Uint32Array([
+	562167821,
+	983059,
+	0,
+	0,
+	0,
+	128,
+	0,
+	3355443200
+]);
+// ../deps/node_modules/tldts-core/dist/es6/src/is-ip.js
 /**
-* Check if a hostname is an IP. You should be aware that this only works
-* because `hostname` is already garanteed to be a valid hostname!
+* Detection of IP addresses, as defined by the host parser of the WHATWG URL
+* standard (https://url.spec.whatwg.org/#host-parsing), which browsers follow.
+* Addresses are recognized, never rewritten: `0x7f.1` is 127.0.0.1 for a
+* browser, hence an IP here, but stays `0x7f.1`.
 */
-function isProbablyIpv4(hostname) {
-	if (hostname.length < 7) return false;
-	if (hostname.length > 15) return false;
-	let numberOfDots = 0;
+/**
+* Value of the hexadecimal digit `code` (0 to 15), or 16 if it is not one.
+*/
+function hexValue(code) {
+	if (code >= 48 && code <= 57) return code - 48;
+	const letter = code | 32;
+	return letter >= 97 && letter <= 102 ? letter - 87 : 16;
+}
+/**
+* Check if `hostname` is an IPv4 address: one to four numbers separated by
+* dots, each one decimal, octal (leading `0`) or hexadecimal (leading `0x`).
+* The last number fills the bytes the others leave, so `127.1` and
+* `2130706433` are both 127.0.0.1.
+* https://url.spec.whatwg.org/#concept-ipv4-parser
+*/
+function isIpv4(hostname) {
+	const end = hostname.length;
+	let i = 0;
+	for (let numbers = 1; numbers <= 4; numbers += 1) {
+		let radix = 10;
+		if (i + 1 < end && hostname.charCodeAt(i) === 48) {
+			radix = 8;
+			if ((hostname.charCodeAt(i + 1) | 32) === 120) {
+				radix = 16;
+				i += 2;
+			}
+		}
+		const start = i;
+		let value = 0;
+		for (; i < end; i += 1) {
+			const code = hostname.charCodeAt(i);
+			if (code === 46) break;
+			const digit = hexValue(code);
+			if (digit >= radix) return false;
+			value = value * radix + digit;
+		}
+		if (i === start && radix !== 16) return false;
+		if (i === end) return value <= 4294967295 >>> 8 * (numbers - 1);
+		if (value > 255) return false;
+		i += 1;
+	}
+	return false;
+}
+/**
+* Check if `hostname[i, end)` is made of four decimal numbers separated by
+* dots, each one between 0 and 255 and without leading zero.
+*/
+function isDottedDecimal(hostname, i, end) {
+	for (let numbers = 1; numbers <= 4; numbers += 1) {
+		const start = i;
+		let value = 0;
+		for (; i < end; i += 1) {
+			const digit = hostname.charCodeAt(i) - 48;
+			if (digit < 0 || digit > 9) break;
+			value = value * 10 + digit;
+			if (value > 255 || value < 10 && i !== start) return false;
+		}
+		if (i === start) return false;
+		if (numbers < 4) {
+			if (hostname.charCodeAt(i) !== 46) return false;
+			i += 1;
+		}
+	}
+	return i === end;
+}
+/**
+* Check if `hostname` is an IPv6 address, with or without its brackets: eight
+* groups of one to four hexadecimal digits separated by colons, where a `::`
+* may stand once for one or more missing groups, and a dotted-decimal IPv4
+* address may stand for the last two.
+* https://url.spec.whatwg.org/#concept-ipv6-parser
+*/
+function isIpv6(hostname) {
+	let i = 0;
+	let end = hostname.length;
+	if (hostname.charCodeAt(0) === 91) {
+		if (hostname.charCodeAt(end - 1) !== 93) return false;
+		i = 1;
+		end -= 1;
+	}
+	if (i < end && hostname.charCodeAt(i) === 58) {
+		if (i + 1 === end || hostname.charCodeAt(i + 1) !== 58) return false;
+		i += 1;
+	}
+	let groups = 0;
+	let compressed = false;
+	while (i < end && groups < 8) {
+		if (hostname.charCodeAt(i) === 58) {
+			if (compressed) return false;
+			compressed = true;
+			groups += 1;
+			i += 1;
+			continue;
+		}
+		const start = i;
+		while (i < end && i - start < 4 && hexValue(hostname.charCodeAt(i)) !== 16) i += 1;
+		if (i === start) return false;
+		if (i === end) return compressed || groups === 7;
+		if (hostname.charCodeAt(i) === 46) return (compressed ? groups <= 6 : groups === 6) && isDottedDecimal(hostname, start, end);
+		if (hostname.charCodeAt(i) !== 58 || i + 1 === end) return false;
+		groups += 1;
+		i += 1;
+	}
+	return compressed && i === end;
+}
+/**
+* What the host parser of browsers maps the non-ASCII code point `cp` to, as
+* far as IP detection goes: nothing (deleted), '.', digits, 'a'-'f' or 'x', or
+* else 'g', standing for any character that keeps a label from being a number.
+* https://www.unicode.org/reports/tr46/#Processing
+*/
+function mapCodePoint(cp) {
+	if (cp < 65536 && (ipMappingBlocks[cp >> 13] >>> (cp >> 8 & 31) & 1) === 0) return "g";
+	let low = 0;
+	let high = ipMappingFirst.length - 1;
+	while (low <= high) {
+		const mid = low + high >>> 1;
+		if (cp < ipMappingFirst[mid]) high = mid - 1;
+		else if (cp > ipMappingLast[mid]) low = mid + 1;
+		else {
+			const value = ipMappingValue[mid];
+			const offset = cp - ipMappingFirst[mid];
+			if (value === 0) return "";
+			if (value < 128) return String.fromCharCode(value + offset);
+			if (value < 2e3) return String(value - 1e3 + offset);
+			return String.fromCharCode(value >> 8, value & 255);
+		}
+	}
+	return "g";
+}
+/**
+* `isIp` for a host holding non-ASCII characters, read as browsers read it:
+* they first map some characters to digits or dots and delete others, so that
+* `１２７.０.０.１`, or `127.0.0.1` followed by a zero-width space, is 127.0.0.1
+* for them. The host is mapped the same way, as far as IP detection goes, and
+* checked again.
+*/
+function isMappedIp(hostname) {
+	for (let i = hostname.length - 1; i >= 0; i -= 1) {
+		let cp = hostname.charCodeAt(i);
+		if (cp === 46) break;
+		if (cp < 128) {
+			if (hexValue(cp) === 16 && (cp | 32) !== 120) return false;
+			continue;
+		}
+		if (cp < 55296 && (ipMappingBlocks[cp >> 13] >>> (cp >> 8 & 31) & 1) === 0) return false;
+		if (cp >= 56320 && cp <= 57343 && i > 0) {
+			const high = hostname.charCodeAt(i - 1);
+			if (high >= 55296 && high <= 56319) {
+				cp = (high - 55296) * 1024 + (cp - 56320) + 65536;
+				i -= 1;
+			}
+		}
+		const mapped = mapCodePoint(cp);
+		if (mapped === "g") return false;
+		if (mapped === ".") break;
+	}
+	if (hostname.includes(":")) return false;
+	let ascii = "";
 	for (let i = 0; i < hostname.length; i += 1) {
 		const code = hostname.charCodeAt(i);
-		if (code === 46) numberOfDots += 1;
-		else if (code < 48 || code > 57) return false;
+		if (code < 128) ascii += hostname.charAt(i);
+		else {
+			let cp = code;
+			if (code >= 55296 && code <= 56319) {
+				const low = hostname.charCodeAt(i + 1);
+				if (low >= 56320 && low <= 57343) {
+					cp = (code - 55296) * 1024 + (low - 56320) + 65536;
+					i += 1;
+				}
+			}
+			ascii += mapCodePoint(cp);
+		}
 	}
-	return numberOfDots === 3 && hostname.charCodeAt(0) !== 46 && hostname.charCodeAt(hostname.length - 1) !== 46;
+	let end = ascii.length;
+	while (end > 1 && ascii.charCodeAt(end - 1) === 46) end -= 1;
+	return isIp(ascii.slice(0, end));
 }
 /**
-* Similar to isProbablyIpv4.
+* For a host ending in a number without being an IP address in ASCII: `null`,
+* unless it holds non-ASCII characters, which browsers may map (see
+* `isMappedIp`).
 */
-function isProbablyIpv6(hostname) {
-	if (hostname.length < 3) return hostname === "::";
-	let start = hostname.startsWith("[") ? 1 : 0;
-	let end = hostname.length;
-	if (hostname[end - 1] === "]") end -= 1;
-	if (end - start > 39) return false;
-	let hasColon = false;
-	for (; start < end; start += 1) {
-		const code = hostname.charCodeAt(start);
-		if (code === 58) hasColon = true;
-		else if (!(code >= 48 && code <= 57 || code >= 97 && code <= 102 || code >= 65 && code <= 70)) return false;
-	}
-	return hasColon;
+function isNonAsciiIp(hostname) {
+	for (let i = 0; i < hostname.length; i += 1) if (hostname.charCodeAt(i) >= 128) return isMappedIp(hostname);
+	return null;
 }
 /**
-* Check if `hostname` is *probably* a valid ip addr (either ipv6 or ipv4).
-* This *will not* work on any string. We need `hostname` to be a valid
-* hostname.
+* Check if `hostname` is an IP address (either IPv4 or IPv6).
+*
+* The answer is `null` for a host ending in a number without being an IPv4
+* address (`1.2.3.4.5`, `example.123`): browsers read such a host as an
+* address and nothing else, so it is not a valid host, and never a domain.
+* `hostname` has no trailing dot: callers strip them.
 */
 function isIp(hostname) {
-	return isProbablyIpv6(hostname) || isProbablyIpv4(hostname);
+	const last = hostname.length - 1;
+	let i = last;
+	let code = hostname.charCodeAt(i);
+	while (code >= 48 && code <= 57) {
+		i -= 1;
+		code = hostname.charCodeAt(i);
+	}
+	const decimal = i;
+	while (hexValue(code) !== 16) {
+		i -= 1;
+		code = hostname.charCodeAt(i);
+	}
+	if (code === 58 || code === 93) return isIpv6(hostname);
+	if (i === decimal && i !== last && (code === 46 || i === -1) || (code | 32) === 120 && hostname.charCodeAt(i - 1) === 48 && (i === 1 || hostname.charCodeAt(i - 2) === 46)) return isIpv4(hostname) || isIpv6(hostname) ? true : isNonAsciiIp(hostname);
+	return code >= 128 || (code | 32) === 120 && (hostname.charCodeAt(i - 1) >= 128 || hostname.charCodeAt(i - 2) >= 128) ? isMappedIp(hostname) : false;
 }
-// node_modules/tldts-core/dist/es6/src/is-special-use.js
+// ../deps/node_modules/tldts-core/dist/es6/src/is-special-use.js
 /**
 * Special-use domain names from the IANA "Special-Use Domain Names" registry:
 * the authoritative list, created by RFC 6761 and maintained as new RFCs add to
@@ -9273,7 +10004,7 @@ function isSpecialUse(hostname) {
 	for (const name of SPECIAL_USE_DOMAINS) if (hostname.endsWith(name) && (hostname.length === name.length || hostname.charCodeAt(hostname.length - name.length - 1) === 46)) return true;
 	return false;
 }
-// node_modules/tldts-core/dist/es6/src/is-valid.js
+// ../deps/node_modules/tldts-core/dist/es6/src/is-valid.js
 /**
 * Implements fast shallow verification of hostnames. This does not perform a
 * struct check on the content of labels (classes of Unicode characters, etc.)
@@ -9282,6 +10013,7 @@ function isSpecialUse(hostname) {
 *
 * If you need stricter validation, consider using an external library.
 */
+var charCodeAt = String.prototype.charCodeAt;
 function isValidAscii(code) {
 	return code >= 97 && code <= 122 || code >= 48 && code <= 57 || code > 127;
 }
@@ -9294,12 +10026,12 @@ function isValidAscii(code) {
 function is_valid_default(hostname) {
 	if (hostname.length > 255) return false;
 	if (hostname.length === 0) return false;
-	if (!isValidAscii(hostname.charCodeAt(0)) && hostname.charCodeAt(0) !== 46 && hostname.charCodeAt(0) !== 95) return false;
+	if (!isValidAscii(charCodeAt.call(hostname, 0)) && charCodeAt.call(hostname, 0) !== 46 && charCodeAt.call(hostname, 0) !== 95) return false;
 	let lastDotIndex = -1;
 	let lastCharCode = -1;
 	const len = hostname.length;
 	for (let i = 0; i < len; i += 1) {
-		const code = hostname.charCodeAt(i);
+		const code = charCodeAt.call(hostname, i);
 		if (code === 46) {
 			if (i - lastDotIndex > 64 || lastCharCode === 46 || lastCharCode === 45) return false;
 			lastDotIndex = i;
@@ -9308,7 +10040,7 @@ function is_valid_default(hostname) {
 	}
 	return len - lastDotIndex - 1 <= 63 && lastCharCode !== 45;
 }
-// node_modules/tldts-core/dist/es6/src/lookup/extra-suffixes.js
+// ../deps/node_modules/tldts-core/dist/es6/src/lookup/extra-suffixes.js
 /**
 * Apply `options.extraSuffixes` to the built-in lookup result in `out`, as if
 * they were part of the list (`isException`: the built-in winner is an
@@ -9362,7 +10094,7 @@ function extraSuffixLookup(hostname, options, isException, out) {
 		out.isPrivate = !ruleIsIcann;
 	}
 }
-// node_modules/tldts-core/dist/es6/src/options.js
+// ../deps/node_modules/tldts-core/dist/es6/src/options.js
 function setDefaultsImpl({ allowIcannDomains = true, allowPrivateDomains = false, detectIp = true, detectSpecialUse = false, extraSuffixes = null, extractHostname = true, mixedInputs = true, validHosts = null, validateHostname = true }) {
 	return {
 		allowIcannDomains,
@@ -9378,10 +10110,10 @@ function setDefaultsImpl({ allowIcannDomains = true, allowPrivateDomains = false
 }
 var DEFAULT_OPTIONS = setDefaultsImpl({});
 function setDefaults(options) {
-	if (options === void 0) return DEFAULT_OPTIONS;
+	if (options === void 0 || options === null) return DEFAULT_OPTIONS;
 	return setDefaultsImpl(options);
 }
-// node_modules/tldts-core/dist/es6/src/subdomain.js
+// ../deps/node_modules/tldts-core/dist/es6/src/subdomain.js
 /**
 * Returns the subdomain of a hostname string
 */
@@ -9389,7 +10121,7 @@ function getSubdomain(hostname, domain) {
 	if (domain.length === hostname.length) return "";
 	return hostname.slice(0, -domain.length - 1);
 }
-// node_modules/tldts-core/dist/es6/src/factory.js
+// ../deps/node_modules/tldts-core/dist/es6/src/factory.js
 /**
 * Implement a factory allowing to plug different implementations of suffix
 * lookup (e.g.: using a trie or the packed hashes datastructures). This is used
@@ -9431,9 +10163,24 @@ function parseImpl(url, step, suffixLookup, partialOptions, result) {
 		urlIsValid = is_valid_default(url);
 		result.hostname = extractHostname(url, urlIsValid, options.validateHostname);
 	} else result.hostname = extractHostname(url, false, options.validateHostname);
+	if (options.extractHostname && extractedBracketedHost && result.hostname !== null) {
+		if (isIp(result.hostname) !== true || !result.hostname.includes(":")) {
+			result.hostname = null;
+			return result;
+		}
+		if (options.detectIp) {
+			result.isIp = true;
+			return result;
+		}
+	}
 	if (options.detectIp && result.hostname !== null) {
-		result.isIp = isIp(result.hostname);
+		const isIpAddress = isIp(result.hostname);
+		result.isIp = isIpAddress === true;
 		if (result.isIp) return result;
+		if (isIpAddress === null && options.validateHostname && options.extractHostname) {
+			result.hostname = null;
+			return result;
+		}
 	}
 	if (options.validateHostname && options.extractHostname && result.hostname !== null && !(urlIsValid && result.hostname === url) && !extractedHostnameValidated && !is_valid_default(result.hostname)) {
 		result.hostname = null;
@@ -9451,7 +10198,7 @@ function parseImpl(url, step, suffixLookup, partialOptions, result) {
 	result.domainWithoutSuffix = getDomainWithoutSuffix(result.domain, result.publicSuffix);
 	return result;
 }
-// node_modules/tldts-core/dist/es6/src/lookup/fast-path.js
+// ../deps/node_modules/tldts-core/dist/es6/src/lookup/fast-path.js
 function fast_path_default(hostname, options, out) {
 	if (!options.allowPrivateDomains && options.allowIcannDomains && hostname.length > 3) {
 		const last = hostname.length - 1;
@@ -9493,7 +10240,7 @@ function fast_path_default(hostname, options, out) {
 	}
 	return false;
 }
-// node_modules/tldts/dist/es6/src/data/trie.js
+// ../deps/node_modules/tldts/dist/es6/src/data/trie.js
 var nodeFlags = /*#__PURE__*/ new Uint8Array([
 	1,
 	2,
@@ -31816,7 +32563,7 @@ var edgeChild = /*#__PURE__*/ new Uint16Array([
 	667
 ]);
 var labelText = "orgmilcomschnetedugovdrrformsfeedbackofficialaccoorgmilschnetgovmagazinemediaunioncargopilotgroupcaarespressworksaerodromeworkinggroupair-traffic-controlaircraftaccident-preventioneducatormarketplaceambulanceinsurancecateringairportrepbodyenginesoftwaremodellingair-surveillanceconsultingchartertrainermaintenanceservicesdesignflightskydivingfreightassociationstudentgroundhandlingdgcafuelclubtaxicrewshowballooningexpresstraderbrokerauthoragentsairtrafficjournalistsafetyconsultantmicrolightaccident-investigationparachutingequipmentproductionfederationrecreationscientistnavigationengineertradingglidingleasingresearchpassenger-associationentertainmentparaglidinghangglidingaerobaticrotorcraftemergencycertificationgovernmentaeroclubexchangelogisticschampionshiphomebuiltcouncilconferencecontrolairlinecivilaviationjournalorgcomnetedugovcoorgcomnomnetobjappsofforgcomnetuwukiloappsdevsframerorgmilcomnetedugov*coradio2naorgcomnetcommuneedogpbcoitgvorgedugovspreviewfrontendrelayononstagingauthcloudsandboxupid*mtls*privatelinktypedreamdeveloperbravemochawindsurfaivenmirenupsunwnextbegetngrokclerkwale2bwebcsbrunputercrbtsflutterflowcloudzyrospawnbasesliplanemodelenceshiptodaymagicpatternsnetlifyondigitaloceanrailwayhostedclaudehasurabotdashretoolvercelgithubluyanigadgetreplitcloudflaretelebitedgecomputeevervaultexponyatnoopencrpplxzeaburwasmerframerzeropsrocketpreviewconvexmedusajsspritesagilevibesonherculeseasypanelstreamlitglideossnowflakefastedgemesserliloginlinehackclubcodepennorthflankbase44corespeedleapcellngrok-freeclerkstagelovableon-fleek*us-west-3ap-south-2us-central-2us-central-1eu-central-1ap-south-1us-west-2us-east-2eu-north-1ap-north-1us-west-1us-east-1*rcloudintsegorgmilcomgobbetnetintedugovturmusicasenasamutualcoopv6dnsip6uriurnin-addre164homeirisgovdixdaemoncloudnssthwien*inexexkunden4accogvormymyspreadshop4lima2ixortsinfofuturecmsfuturehosting12hpprivfuturemailinglima-cityfunkfeuer123webseitednshomemelmyspreadshopcloudletswasantqldvicactnswtascatholicwasaqldvictasidwasantozqldorgcomvicasnactnetedugovnswtasconfcomairflowlambda-urltransfer-webapptransfer-webappairflowtransfer-webapptransfer-webapp-fipstransfer-webappeu-west-3ap-south-2eu-south-2eu-central-2ap-southeast-3ap-southeast-4ap-northeast-3eu-central-1mx-central-1me-central-1ca-central-1il-central-1ap-northeast-1ap-southeast-1me-south-1af-south-1eu-south-1ap-south-1ap-southeast-7us-west-2eu-west-2ap-east-2us-east-2eu-north-1ap-southeast-2ap-northeast-2ap-southeast-5us-gov-west-1us-gov-east-1ap-southeast-6ca-west-1us-west-1eu-west-1us-east-1ap-east-1sa-east-1privatenotebookstudiolabelingnotebookstudionotebooknotebook-fipslabelingnotebookstudionotebook-fipsnotebookstudio-fipsnotebook-fipsnotebookstudionotebook-fipsnotebookstudioeu-west-3ap-south-2eu-south-2eu-central-2ap-southeast-3ap-southeast-4ap-northeast-3eu-central-1me-central-1ca-central-1il-central-1ap-northeast-1ap-southeast-1me-south-1af-south-1eu-south-1ap-south-1us-west-2eu-west-2us-east-2eu-north-1ap-southeast-2ap-northeast-2experimentsus-gov-west-1us-gov-east-1ca-west-1us-west-1eu-west-1us-east-1ap-east-1sa-east-1onrepostsagemakercopporgmilcompronetintedugovbiznameinfoshoprsorgmilcomnetedugovbrendlyresolvenzauscotvstoreorgcomnetedugovbizinfoidacaicoittvorgmilcomschnetedugovinfocloudezproxysiteacmymyspreadshopkuleuvenwebhostingtransurl123websitecloudnsinterhostsolutionsddns5476103298edgfacbmlonihkjutwvqpsryxzbarsycoororgcomedumyftpno-iporxcloud-ipfor-somemmafanfor-morewebhopselfipjozidyndnscloudnsdscloudfor-thefor-betteractivetrailcoeconorestooteorgcomeconeteduassurmoneyafricaarchitectesrestaurantloisirstourismavocatsinfoagrounivcoorgcomnetedugoviatvdeportesaludtksatorgmilcomwebgobnetinteducienciaboliviarevistacooperativaempresanombreindustriamusicapatriamedicinademocraciapoliticapuebloindigenaplurinacionalarteblogwikiinfoagrotransportenoticiasprofesionalacademiaeconomiaecologiamovimientotecnologianaturalpagesappsgroksailsimplesitecepesebamapadfmgalampbacscpirngorotomtrjspaprrprrsesmscepesebamapadfmgalampbacscpirngorotomtrjspaprrprrsesms*biaamfmtcmptvfeirasampajampanatalbelemananiradiog12medindfndbmdtrdthepoaggfjdfdefinfenflegsegongengcngorgzlgslglogppgmillelqslcimcomnomadmjabimbbibbsbabcrectecsjcetcpscpvhudieticriapipsiecnbiorioecogeoteoodoproatoartfstmatvetdetbetnetcntnotfotgrueduajuespappreptmpemparqsrvadvdevgovntrturagrjorfarjusmusdesvixxyzcozfozslzbhzmaringasantamariacampinagrandegoianiasorocabafloripasaobernardocuritibaboavistarecifeaparecidasaogoncasalvadorcuiabamorenamacapalondrinacontagemsocialfortalmaceioleilaoosascoriobranconiteroi9guacutcheblogflogvlogwikitaxicoopmanauspalmascaxiasjoinvillebaruericampinassantoandreribeiraoriopretoweorgcomnetedugovv0windsurfshiptodaycloudsitecoaccoorgnetgovofmilcomgovmediatechzacoorgcomnetedugsjgovmydnspenfnlabnbmbgcbcqconcontnuyksknsmyspreadshopno-ipawdevboxbarsyonidatemfuinabusavinstanceseceuguukussryzespawnloccsxcloud-ipmyphotosfantasyleaguetwmailcleverappsscrappingccwucloudnsftpaccessgame-serverccgovobjectsrmalpgcust*svcalp1aeappenginermalpgmyspreadshop4lima2ixsquare7cloudscale123websitefirenet12hpflowgotdnslinkyard-cloudcloudnslima-citydnskingobjectstorageedaccogoorusorgcomnetinteduaéroportxn--aroport-byaassogouvcomilgobgovcloudnses-1eu-west-1us-east-1euvipit1eurarubait1s3lbwebsites3websiteru-spbru-mskelasticcsrunstnukukcaukusnl-ams-1fr-par-1fr-par-2functionsnodess3ddlwhmrdbfnck8sifrs3-websitecockpitscblmgdbdtwhkafkpubprivs3ddlwhmrdbk8sifrs3-websitecockpitscblmgdbdtwhkafks3ddlrdbk8sifrs3-websitecockpitscblmgdbdtwhkafkk8sscalebookpl-wawfr-parnl-amsbaremetalsmartlabelinginstancesdechk2kuleuvenlaravelvoorloperurownoxazapscwhstgrvaporonline-serverobservablehqelementorantagonistreclaimjoteluluencowaydiademjelasticmatlabmagentositetrendhostingaxarnetjenv-arubajelejoteravendbemergenttrafficplexconvexkeliwebserveboltbegetcdnstaticson-rancherprimetelonstackitunison-servicesdnshomelinkyardbarsyjelecloudnscocomnetgovmycn-northwest-1cn-north-1s3s3-accesspoints3-websites3s3-accesspointrdsdualstacks3-deprecatedemrappui-prods3-websiteemrstudio-prods3-object-lambdaemrnotebooks-prodexecute-apis3s3-accesspoints3s3-accesspointrdsdualstackemrappui-prods3-websiteemrstudio-prods3-object-lambdaemrnotebooks-prodexecute-apicn-northwest-1cn-north-1cn-northwest-1ebcomputeelbcn-north-1airflowcn-northwest-1cn-north-1oncn-northwest-1cn-north-1amazonawssagemakeramazonwebservicesdirectasgdsdhehahljlnmhbacscahqhshhihnlnynsnmofjbjzjxjtjhkcqtwgsjssxnxjxgxxzgz網絡网络公司orgmilcomnetedugovxn--55qx5dcanva-appsxn--io0a7iquickconnectcanvasitekhsjxn--od0algcanva-codemyqnapcloudsrvrlessclustersrealtimestorageleadpagescarrdcrdorgmilcomnomnetedugovhidnssupabaserdpareplmypiumsoxmitotaplpagesfirewalledreplitowodevwebview-assetsvfswebview-assetss3s3-accesspointdualstackemrappui-prods3-websiteaws-cloud9emrstudio-prods3-object-lambdaemrnotebooks-prodexecute-apicloud9eu-west-3ap-south-2eu-south-2eu-central-2ap-southeast-3ap-southeast-4ap-northeast-3eu-central-1me-central-1ca-central-1il-central-1ap-northeast-1ap-southeast-1me-south-1af-south-1eu-south-1ap-south-1ap-southeast-7us-west-2eu-west-2us-east-2eu-north-1ap-southeast-2ap-northeast-2ap-southeast-5ca-west-1us-west-1eu-west-1us-east-1ap-east-1sa-east-1s3s3-accesspointdualstackemrappui-prods3-websiteaws-cloud9emrstudio-prods3-object-lambdaemrnotebooks-prodexecute-apicloud9consent-portals3s3-accesspointdualstackanalytics-gatewayemrappui-prods3-websiteaws-cloud9emrstudio-prodbedrock-agentcores3-object-lambdaemrnotebooks-prodexecute-apicloud9s3s3-accesspointdualstackemrappui-prods3-websiteemrstudio-prodbedrock-agentcores3-object-lambdaemrnotebooks-prodexecute-apis3s3-accesspointdualstackemrappui-prods3-websiteemrstudio-prods3-object-lambdaemrnotebooks-prodexecute-apis3s3-accesspointdualstacks3-deprecateds3-websitebedrock-agentcores3-object-lambdaexecute-apibedrock-agentcores3s3-accesspoints3-websites3-accesspoint-fipss3-fipss3s3-accesspointdualstackemrappui-prods3-websites3-accesspoint-fipsaws-cloud9s3-fipsemrstudio-prodbedrock-agentcores3-object-lambdaemrnotebooks-prodexecute-apicloud9s3s3-accesspointdualstackemrappui-prods3-websites3-accesspoint-fipss3-fipsemrstudio-prods3-object-lambdaemrnotebooks-prodexecute-apis3s3-accesspointdualstackemrappui-prods3-websiteaws-cloud9emrstudio-prodbedrock-agentcores3-object-lambdaemrnotebooks-prodexecute-apicloud9s3s3-accesspointdualstackemrappui-prods3-websiteaws-cloud9emrstudio-prodbedrock-agentcores3-object-lambdaemrnotebooks-prodexecute-apicloud9s3s3-accesspointdualstacks3-deprecatedanalytics-gatewayemrappui-prods3-websiteaws-cloud9emrstudio-prodbedrock-agentcores3-object-lambdaemrnotebooks-prodexecute-apicloud9vfss3s3-accesspointdualstackemrappui-prods3-websiteaws-cloud9emrstudio-prods3-object-lambdaemrnotebooks-prodexecute-apicloud9eu-west-3ap-south-2eu-central-2ap-southeast-3ap-southeast-4ap-northeast-3eu-central-1mx-central-1me-central-1ca-central-1il-central-1ap-northeast-1us-northeast-1ap-southeast-1me-south-1af-south-1ap-south-1ap-southeast-7us-west-2eu-west-2ap-east-2us-east-2ap-southeast-2ap-northeast-2ap-southeast-5us-gov-west-1us-gov-east-1ap-southeast-6ca-west-1us-west-1eu-west-1us-east-1ap-east-1sa-east-1mrapaccesspoints3s3-accesspointdualstacks3-deprecatedanalytics-gatewayemrappui-prods3-websites3-accesspoint-fipsaws-cloud9s3-fipsemrstudio-prodbedrock-agentcores3-object-lambdaemrnotebooks-prodexecute-apicloud9s3s3-accesspointdualstacks3-deprecatedanalytics-gatewayemrappui-prods3-websites3-accesspoint-fipsaws-cloud9s3-fipsemrstudio-prodbedrock-agentcores3-object-lambdaemrnotebooks-prodexecute-apicloud9s3s3-accesspointdualstackemrappui-prods3-websites3-accesspoint-fipss3-fipsemrstudio-prodbedrock-agentcores3-object-lambdaemrnotebooks-prodexecute-apis3eu-west-3ap-south-2eu-south-2computes3-ap-northeast-2elbrdss3-ap-east-1s3-sa-east-1s3-us-gov-west-1s3-eu-central-1s3-ca-central-1eu-central-2ap-southeast-3ap-southeast-4ap-northeast-3s3-website-us-west-2s3-website-eu-west-1s3-external-1eu-central-1me-central-1ca-central-1il-central-1s3-us-west-1s3-eu-west-1s3-website-sa-east-1s3-website-ap-southeast-2ap-northeast-1ap-southeast-1s3-us-west-2s3-eu-west-2me-south-1af-south-1eu-south-1ap-south-1ap-southeast-7us-west-2eu-west-2us-east-2s3-website-ap-southeast-1s3-1s3-globals3-ap-northeast-3eu-north-1airflowap-southeast-2s3-us-gov-east-1s3-fips-us-gov-east-1s3-me-south-1s3-ap-south-1ap-northeast-2s3-website-us-west-1ap-southeast-5s3-eu-north-1s3-ap-southeast-1s3-website-us-gov-west-1compute-1s3-eu-west-3us-gov-west-1s3-website-ap-northeast-1us-gov-east-1s3-fips-us-gov-west-1s3-website-us-east-1s3-ap-southeast-2ca-west-1us-west-1eu-west-1us-east-1ap-east-1sa-east-1s3-us-east-2s3-ap-northeast-1authauthauth-fipsauth-fipseu-west-3ap-south-2eu-south-2eu-central-2ap-southeast-3ap-southeast-4ap-northeast-3eu-central-1mx-central-1me-central-1ca-central-1il-central-1ap-northeast-1ap-southeast-1me-south-1af-south-1eu-south-1ap-south-1ap-southeast-7us-west-2eu-west-2ap-east-2us-east-2eu-north-1ap-southeast-2ap-northeast-2ap-southeast-5us-gov-west-1us-gov-east-1ap-southeast-6ca-west-1us-west-1eu-west-1us-east-1ap-east-1sa-east-1eu-west-3eu-south-2ap-southeast-3eu-central-1ca-central-1ap-northeast-1ap-southeast-1ap-south-1us-west-2eu-west-2us-east-2eu-north-1ap-southeast-2ap-northeast-2ap-southeast-5eu-west-1us-east-1ap-east-1sa-east-1csrframeservicesbuilderstg-builderdev-builder*ociocpocsazuregcpawsdemoinstanceeu-west-3ap-south-2eu-south-2eu-central-2ap-southeast-3ap-southeast-4ap-northeast-3eu-central-1me-central-1ca-central-1il-central-1ap-northeast-1ap-southeast-1me-south-1af-south-1eu-south-1ap-south-1ap-southeast-7us-west-2eu-west-2us-east-2eu-north-1ap-southeast-2ap-northeast-2ap-southeast-5us-gov-west-1us-gov-east-1ap-southeast-6ca-west-1us-west-1eu-west-1us-east-1ap-east-1sa-east-1previeweu-4us-4us-1eu-1us-2eu-2us-3eu-3s3-websitekrkrobjectprivateobjectkrkrskrkrsobjectkrprivateobjectkr-privatecomputepaasrag-cloudrag-cloud-chjcloudjcloud-ver-jpcdemonodebalancermembersipeuxvsoncillaocelotonzayalilynxsphinxfentigercustomercaracalsgkrobjectstoragedesgkrusobjectkrkr-naverkr-naver-devkrprivatewebsiteobjectkr-naverkr-privatekr-naver-devjpjpkrjp4jp5s3-website-jpjpkrjp4jp5objectprivateobjecto365cloudstaticxendevapp001testcode-builder-stgplatformmediasiteprojedrydpagesjsx0desazacncoitrueu4uhkukgrbrushatenadiarymyspreadshopfrom-flfrom-wvwebspace-hosttheworkpchatenablogcursorusercontentservesarcasmapplinzisakuratanwixsitefin-ncloudstoragegov-ncloudstorageappchizigiizeis-into-carsdnsiskinkyadobeaemcloudis-a-therapistpgfogmyvncdojinis-an-actress1kappfldrvkozowqa2jpnmexprgmrfirewall-gatewaydynnscafjsfbsbxooguyfrom-gawoltlab-demois-a-anarchistwiardwebteaches-yogadattowebtb-hostinglive-websiteservegamegotpantheonfrom-nhsubsc-payfrom-ohvipsinaappfrom-cadyndns-officeztna-dingtalkhomelinuxfrom-mahercules-appservebbsstreakusercontentfrom-okfrom-wyfastly-terrariumis-a-llamaqualyhqportalserveexchangeon-vaporvivenushopciscofreakgrayjayleaguesmetaaiusercontentfrom-iais-a-libertariansaves-the-whalestaveusercontentyolasiteoperaunitepoint2thisis-a-catererclaudeusercontentlinodeusercontentfrom-vagithubusercontentsells-for-lesshosteurcanva-appsplaystation-cloudddnsfreefrom-pafrom-prfrom-waddnskingoutsystemscloudhotelwithflightmydattois-a-nascarfanmydbserverminiserverdamnserverservehumouris-a-playerfrom-nvfrom-nmemergentagentgentappsamplifyappfrom-kyis-an-accountantnfshostserveircfrom-akpythonanywherestackhero-networkpostman-echolikescandydyndns-mailobservableusercontentserveftpfreeboxosfrom-utcdn77-storageamazonawsneat-urlnclouddyndns-serverlinodeis-a-teacherfrom-vtgleezemythic-beastsus1-pleniteu1-plenitla1-plenitpaywhirlservecounterstrikejdevcloudhealth-carereformis-into-animegoogleapisis-a-painterafricaisa-hockeynutatmetais-an-actora2hostedis-a-democratdatadetectest-le-patrondigitaloceanspacesis-a-designeris-a-hunterlinodeobjectstemp-dnsissmarterthanyoufrom-arsimplesiteevennodetownnews-stagingis-a-liberalgooglecodejelasticservemp3qualyhqpartnerdyndns-free1cooldnsest-a-la-masiondrayddnsdynuddnsfrom-orfrom-miis-a-bloggerfrom-himydobisscanvacodeis-an-engineerest-a-la-maisonupsunappdevinappswafflecellmyasustorwpenginepoweredfrom-ctservep2psame-appmyshopblocksthingdustdatalikes-piediscordsezis-with-thebandlpusercontentis-leetshopitsite3utilitiesis-a-personaltrainersinaappladeskis-a-cheflogoipselfipbase44-sandboxnospamproxyalibabacloudcsmesswithdnsauthgearappsiamallamawithgooglelutrausercontentmochausercontentframercanvasmytabitdyndns-homew-credentialless-staticblitzcpserverdiscordsaysis-a-nurseappspotatlassian-isolated-3premotewdfrom-mtwixstudiocode0emm180rmyactivedirectoryawsappsmytuleapdnsabrpolyspaceqbuserrenderbuiltwithdarkboutirgotdnsabrdnsdopaascanva-hosted-embedawsglobalacceleratorhomesecuritypcmyiphostditchyouripclever-clouddyndns-ipon-aptibleis-a-musicianhosted-by-filessecuritytacticsappspaceusercontenthomeunixstrapiappsame-previewcf-ipfsmycloudnaselasticbeanstalkis-certifieddontexistkasserverik-serverdrive-platformatlassian-3pfirebaseappncpstorageherokuappawsapprunnerbarsycenteris-a-cubicle-slaveservehttpmyshopifyis-a-guruquicksytessiiitesorsitesmagicpatternsappis-a-cpameteorappfrom-wiis-a-rockstarbumbleshrimpdattolocaldatabricksappsreadthedocs-hostedfrom-rifamilydsdyndns-picsmyoxypagesplesknsbplaceddnsaliasdynaliasdyndns-remotedoomdnsip-ddnsblogdnsis-a-doctorroutingthecloudamazoncognitobarsyonlinedsmynasddnsgurucloudflare-ipfsdeus-canvasfrom-idsmushcdnpagespeedmobilizergcorecdndyndns-at-homeunusualpersonhosted-by-previderis-a-republicandyn-o-saurstreamlitappworkisboringonthewificprapidqualifioappis-uberleetis-slickgetmyipwpdevcloudtypeformdyndns-at-workgentlentapismynascloudw-corp-staticblitzfrom-ingeekgalaxyservebeerfrom-mdonrenderspace-to-rentaivencloudappspacehostedwafaicloudcodespotblogspotatlassian-3p-us-gov-modfrom-ndfrom-msis-a-techieis-a-studentcustomer-ociis-a-photographerdurumisfrom-ksmassivegriddyndns-wikiis-an-entertaineris-a-hard-workermysecuritycamerafrom-mnrackmazedyndns-blogis-a-bulls-fanwritesthisblogfreemyipsimple-urlfrom-sdninjaneer-sitesreservdauthgear-stagingest-mon-blogueuris-into-gamesrice-labsxtooldevicesakurawebis-an-anarchistoraclecloudappsdyndns-worksells-for-urhcloudfrom-dcfastvps-serverwpmucdnis-a-geekscrysecfrom-txis-into-cartoonsmodelscapetrycloudflarelocaltonetstreak-linkbalena-devicesfrom-njforgeblocksfreebox-oswebadorsitefrom-ncdoesntexisthobby-sitestreaklinkshomesecuritymacownprovidertuleap-partnersdattorelaywphostedmailservequakeis-a-socialistservehalflifepivohostingdynuhostingquipelementsw-staticblitzdyndns-webfrom-deproject-studyis-not-certifiedhercules-devis-a-financialadvisoramazonlightsailservepicsis-a-greenloseyouripfrom-ilwithyoutubemwcloudnonprodwiredbladehostingdnsdojofrom-tnpixolinomyqnapcloudncloudstorageis-an-artisthostedpiis-a-landscaperauiusercontentoaiusercontenton-forgeis-a-conservativedreamhostersnet-freaksapps-1and1is-goneencoreapifastly-edgefrom-nesalesforcefrom-scdeployagentoraclegovcloudappsfrom-alis-a-lawyercechirevultrobjectsstufftoreadisa-geekddnsgeeklovableprojecttry-snowplowfrom-moblogsyteis-a-bookkeepernogmyforumravendbmyboxdeelementoredsaacficogoorinforgcomgobnatneteduidstoreorgcomnetintedudevnomepublorgcomneteduathgovtestscalculatorspaynowinfoquizzesresearchedcloudnsfunnelsassessmentsjscaleforcetmacltdorgmilcompronetgovbizpresseklogesrsccloudcustomfltusrcloude4corealmgovmunicontentproxy9metacentrumdyndyndyndnsdynpagespages-researchitionoccustomercomymyspreadshopipv64diskussionsbereich4limacomrubgov2ixfirewall-gatewayddnssspdnsbarsykeymachinesquare7myhome-serverspeedpartnercommunity-proschuldockxenonconnectgünstigliefernbwcloud-os-instancedyndnssecmy-routerxn--gnstigliefern-wobin-butterl-o-g-i-nisteingeekin-dslin-berlinin-brbfuettertdasnetzleitungsenin-vpnlcube-serverdyn-ip24logoipdyn-berlinruhr-uni-bochum12hpgoipsrvdnsfruskygit-repossvn-reposinternet-dnsgünstigbestellenhome-webserverxn--gnstigbestellen-zvbbplacedheimdnscosidnswebspaceconfiglima-citydyndns1istmeinvirtualuserschulplattformmy-gatewayddnsseclebtimnetztest-iservmein-iservvirtual-userhome64iservschuletaifun-dnstraeumtgeradeschulserverdynamisches-dns123webseitednshomehs-heilbronndnsupdaterbssgraphicdwadpdwdaepeweaawapaafpfwfabwbpbacwcpcciwebuserapiobjectssites*teamst3r2lpuncldabymebravepanelngrokiservstglclcrmerpflypagesbarsyvivenushoplocalcertlocalplayerbearbloggatewaydeno-stagingis-not-ais-a-goodbotdashvercelmocha-sandboxplatter-appreplitgithubpreviewworkersinbrowserevervaultis-ahrsndenoxmitmodxmyaddrstorageapipayloadgrebedocruncontainersreliantlabsstgstagelclstageloginlineis-a-fullstackcodepenreliantpreviewleapcellngrok-freeis-coolpagelemonstoragewebharemediatechlibp2pdiscoursecomyspreadshopstoreregbiz123hjemmesidefirmcoorgcomnetedugovsldorgmilcomwebgobartnetedugovtmorgpolcomsocartnetedugovassoagrondiscoodontk12medcuegyecpaabgengorgmilgalsaltulcomadmesmgobpubdocmonfindgnriouioproartlatvetnetfotedulojgovntrturibrbarxxxofficialbasechefprofmktgpsictechinfoarqtcontdentrrpppsiqgit-pagesritmedfieorgcomlibprieduaipgovriikmeactvsportorgmilcomscieunnetedugovnameinfopintouchtawktotawkmyspreadshoporgcomnomgobedu123miwebcomputeorgcomnetedugovbiznameinfocognito-idptransfer-webappeusc-de-east-1onjelasticnxaspdnsbarsydirectwpdeuxfleurstransurldogadoprvwcloudnsamazonwebservicesdnshomeuserpartycokoobinmkmspaceviewfidymyspreadshopalandkapsiikixn--hkkinen-5wacloudplatformhäkkinen123kotisivuidacorgmilcompronetedugovbiznameinforadioorgcomneteduusercocomexperts-comptablestmmyspreadshopgretaprdcomnomynhccifbxoshuissier-justicenotairesaeroportfreeboxoson-webavocatassoportgouvkdnschirurgiens-dentistes-en-franceavouesfbx-os123sitewebveterinairechirurgiens-dentistespharmacienchambagrimedecinfreebox-osdediboxgoupilemszicpyicpvicppleysheezypagesedugovcnpyorgcomcybllcpvtnetedugovtnxonlineschoolddnsdaemond6atcopanelorgnetplybotdashstackitkaasorgmilcomnetedugovbizmodltdorgcomedugovcoorgcomneteduappwriteacorgcomnetedugovcloudtranslateusercontentorgcomnetedumobiassoorgcomnetedugovbarsysimplesiteindorgmilcomgobneteduorgcomwebnetedugovguaminfonxhra教育敎育網絡网絡组織組織网络網络组织組织公司政府個人个人箇人ltdorgcomincneteduidvgovxn--uc0ay4axn--55qx5dxn--mk0axixn--io0a7ixn--uc0atvxn--zf0avxxn--lcvr32dxn--od0algxn--wcvs22dxn--gmqw5axn--od0aq3bxn--mxtq1mxn--ciqpnxn--tn0agxn--gmq050iorgmilcomgobnetedufngocdnappvoatiiservwp2tempurlmircloudfreesitewpmudevmyfastgadgetcloudaccessjeleambahalfboltfastvpsemergenteasypanelopencraftizcombrendlynamefromrtpersoadultmedorgpolrelcomproartnetedufirminfoassoshopcoopgouvtmcomediahotelforumvideosportorgsexagrargameslakaseroticaerotikatozsdereklamcasino2000filmsuliinfoboltshopprivnewsszexcityutazasjogaszkonyveloingatlaneacaicogoormyᬩᬮᬶmilwebschnetkopbizzonedesaponpesxn--9tfkymyspreadshopgovmytabittabitorderravpageaccok12idforgnetgovmuniltdplcaccotttvorgcomnetmeca6g5gpgamubacaicniocoukuptverdruscsdelhiindorgmilcomwebnicfingenpronetintedugovresbizbiharbarsyinternetbusinessschooltravelsupabasealumnigujaratfirminfoaeropostbankcoopindevscloudnsno-ipbarsybarrell-of-knowledgebarrel-of-knowledgensupdategroks-thisdnsupdatefor-ourknowsitalldvrcammittwalddynamic-dnsv-infowebhopselfipdyndnshere-for-moreilovecollegemayfirstforumzcloudnsmittwaldservertypo3servergroks-theeusekd1cdndyndnsidrawsainaueuapjpusstagemocksysdevicesclientcustreservdcustdevdisrecprodtestingcowzbeebyteutwenteboxfusebravepstmndedynngrokorgmilcomnomnetedugovqcxqzzbarsythingdustmailerpagemo-siemensrb-hostingfh-muenstergitbookbluebitecloudbeesusercontentnodeartterramindkiloappsforgerockdarklangresinstagingapigeebubbleb-datascryptedhypernodedappnodepantheonsitegitlabgithubkeeneticvirtualservercleverappshostyhostingon-rioedugitticketstelebitwixstudioon-k3sicp0icp12038jeleqotolairbubbleappsmyaddrstolosmyrdbxwebflowdrive-platformbeagleboardhasura-applolipopdefinimavaporcloudmusicianwebflowtestazurecontainerresindevicereadthedocsloginlineeditorxmoonscalesandcatsbasicserversubscribepagewebthingsbrowsersafetymarkbeebyteappbitbucketidaccovistablogorgschnetgovxn--mgba3a4f16axn--mgba3a4fraarvanedgeايرانایرانjclaspeziapdudcefegelemeperetevebacanatavaparasabgagfgogrgpgalclblimfmrmcbmbvbfclcmcvcrcpcchlimifibicivipirisimncnbnanenrnpntnnolomobocoaogorosopotoptvtatctbtmtltotpusulunutpspapaqsvpvvvtvavvrtrsrprgrfrcrbrarorkrvstsssbscsmsispzczbzbozen-suedtirolmyspreadshopxn--bulsan-sdtirol-nsbxn--valledaoste-ebbtrentinoaltoadigetrentin-sued-tirolxn--forlcesena-c8axn--forl-cesena-fcbxn--bozen-sdtirol-2obtriestetrentinsuedtiroltrentino-s-tirollecceudineaostesienaparmaluccapaviagenoapaduaaostamonzaabruzzoternirietiturinmilanbozenlaziofermoleccocuneonuoropratola-speziavdataaligfvgpugmolcalcamlomumbsicpmnvenvaoedugovabrsarmaremrbastoslazibxosfirenzetrentinosüdtirolval-d-aostavalle-aostamessinacremonaravennatoscanatrentin-suedtirolbolognacalabriaurbinopesarofriuli-v-giuliaogliastraxn--valle-aoste-ebblaquilaandriatranibarlettasyncloudxn--valle-d-aoste-ehbaostavalleyvalled-aostatrentino-alto-adigevallee-d-aostexn--balsan-sdtirol-nsbpistoiasicilialucaniacataniaiserniaperugiabresciaveneziagorizialiguriaimperiabulsan-suedtirolbalsan-suedtirolbarlettatraniandriaxn--trentino-sdtirol-szbforlì-cesenatuscanyvallée-d-aostemantovavallée-aostecasertapiemontevalleaostaval-daostafriulivgiuliatrevisoforli-cesenavalléedaosteferrarapescaravald-aostatrentino-altoadigefriuli-vegiuliavallee-aostecarboniaiglesiastarantomediocampidanovalleedaostetrentinosud-tirolcampobassotrentinsüd-tiroltrentinosüd-tirolmonzabrianzatrentino-südtirolxn--trentino-sd-tirol-c3bpotenzacosenzavicenzaemiliaromagnavenicefrosinonemarchepordenonetrentinosued-tirolvaresemolisevalléeaostefriuli-veneziagiuliabasilicatalatinaanconasavonaveronamodenabiellabolzano-altoadigepugliafoggiaumbriatrentino-stirolgenovapadovamateranovararagusapiacenzatrentinostirolvalleeaostetempio-olbiasudsardegnatrentinsudtirolmassa-carrarafriuliveneziagiuliatrentinosuedtirolandria-barletta-tranitrapanixn--cesenaforl-i8amaceratacaltanissettaascoli-picenobrindisicarraramassacagliaririmininapolivibo-valentiachietibulsan-sudtirolbalsan-sudtiroltrentino-a-adigebulsanbalsaniglesiascarboniamilanotorinoteramodell-ogliastraarezzotrentinoalto-adigerovigotrentovenetoiglesias-carboniatrentino-sud-tirolaltoadigereggio-emiliareggio-calabriasardegnatranibarlettaandriapiedmontxn--sdtirol-n2amedio-campidanotrentino-süd-tirolfriuli-vgiuliafriuli-ve-giuliaromeennaromapisa32-b16-b64-blodiastibarineencomonaplesforlicesenailiadboxosalessandriasicilytrani-barletta-andriaxn--trentin-sdtirol-7vbpesarourbinotrentinsued-tirolcesena-forliforlìcesenaemilia-romagnamonzaebrianzaxn--trentinsdtirol-nsbtrentinos-tiroltrentinsüdtirolvalledaostaolbia-tempiocampidanomediovibovalentiasassarivalle-daostalombardysud-sardegnafriulivegiuliareggioemiliamonzaedellabrianzaalto-adigevercellitrentin-sudtiroltraniandriabarlettatrentino-sudtirolascolipicenobozen-südtirolfriulive-giuliaflorencexn--cesena-forl-mcbcarbonia-iglesiasaosta-valleycarrara-massadellogliastratrentinoa-adigexn--valleaoste-e7apesaro-urbinoxn--trentinosdtirol-7vbxn--trentin-sd-tirol-rzbxn--trentinsd-tirol-6vbtrani-andria-barlettatrentin-süd-tirolxn--trentinosd-tirol-rzbgrossetomonza-e-della-brianzasüdtirolreggiocalabriatrentinoaadigetrentin-südtirolverbano-cusio-ossolafriuliv-giuliaverbaniacampaniatrentino-aadigefriulivenezia-giuliasardiniaandriabarlettatranibarletta-trani-andriacatanzarooristanourbino-pesarocesena-forlìvalle-d-aostacampidano-medio123homepagesiracusatempioolbiasuedtirollombardiaavellinocesenaforlìtrentinofriuli-venezia-giuliabozen-sudtirolandria-trani-barlettabulsan-südtirolbalsan-südtirolmonza-brianzabolzanotrentino-sued-tirolbellunosalernolivornocrotonesondriodnshometrentinsud-tirolmassacarraratrentin-sud-tiroltrentino-suedtirolviterbobergamocesenaforliolbiatempiopalermobeneventoagrigentoofcoorgnetfmaitvphdengorgmilcomschnetedugovperagrikanieasukehandachitatokaiaisaikonanoharuamaobuhigashiuraowariasahiinuyamatobishimaiwakurashitarainazawatoyonegamagorimihamatoyotataharakariyayatomioguchikomakimiyoshinishiotokonamekiyosuchiryutoyohashiokazakiisshikikasugaikotakiratoeianjotogofusosetohazutsushimashinshirotakahamanisshinshikatsuhekinantoyokawaichinomiyatoyoakeodateogataakitaikawakyowahonjoogayurihonjonoshirokamiokakatagamimitanegojomeyokotekosakadaisenkazunonikahohonjyomoriyoshimisatohappoukamikoanihachirogatahigashinarusesembokufujisatokitaakitaitayanagiowanitakkomutsutsurutahirosakigonoheoirasetowadamisawanohejiaomorishingohiranairokunohehashikamitsugarushichinohehachinohenakadomarisannohekuroishisakaeisumiasahiotakiinzaiabikomatsudoyachiyomutsuzawakujukuriomigawakashiwatoganemihamanaritasakuranagaramobarahanamigawachoshishiroichoseikozakishisuikatorimidorichonankyonanfuttsuonjukufunabashinagareyamanodasosatakochuotohnoshourayasukimitsuyokaichibayotsukaidosodegauratateyamakamagayayokoshibahikariyachimatakatsuuratomisatokisarazukamogawaichikawanarashinoichinomiyashimofusaminamibososhirakoichiharaoamishirasatoikatahonaiainansaijoseiyoiyoozuuwajimaniihamanamikatamasakiuchikokihokutobetoonshikokuchuomatsuyamaimabarikamijimakumakogenyawatahamamatsunosabaeikedaobamasakaifukuiohionotsurugamihamawakasaminamiechizeneiheijikatsuyamatakahamaechizensoedaukihaomutaokawanishiogoribuzenonojosueumiokiotochikugosasagurisaigawamizumakishinyoshitomikurumekurateyamadakasuganakamamiyamanogatatakatahakataiizukakawaratagawakasuyaashiyainatsukimunakataminamitsuikishonaikurogifukuchikeisenhigashimiyakoshinguyukuhashiokagakiyamekogaongausuikahotohochuotoyotsumiyawakadazaifuhisayamatachiaraiyanagawanakagawahirokawachikujochikushinochikuhochikuzennamieotamaokumashowateneiiwakikoorinangoononishigoshimogoomotegomishimafukushimaasakawakagamiishishirakawaiitatefutabahiratayugawahanawakitakatakawamatakunimiyabukibandaihigashihironoyamatomiharuyamatsuriaizubangedatesomaaizuwakamatsuyanaizuaizumisatonishiaizuizumizakikitashiobarataishinkaneyamakoriyamainawashirotanagurafurudonosamegawasukagawaishikawatamakawaikedaogakitaruiginanenahashimahichisonakatsugawaibigawashirakawamizunamiminokamomitakekawauesekigaharatomikasakahogikitagatayamagatatajimianpachimotosuyaotsukakamigaharahidakanisekitokigujominogodoyorogifukasamatsutakayamawanouchihigashishirakawakasaharashimonitatsumagoichiyodakannakanrashowameiwakiryuotaoratomiokafujiokaitakuranaganoharahigashiagatsumatakasakishibukawaminakamikatashinatsukiyonokawabanumataannakaoizumimidorishintoisesakiuenoyoshiokakusatsutakayamanakanojonanmokutamamuratatebayashimaebashiotakekaitadaiwahongofuchukuietajimashobaramiharahatsukaichihigashihiroshimamiyoshikumanokurenakasakaseraseranishiasaminamifukuyamashinichionomichiosakikamijimajinsekikogentakeharaotobenanaeikedatohmaozoraobiraabirakyowaeniwataikibibaisharirebunerimohiroooketootarupippunishiokoppechitosefurubirahakodateshiranukakitahiroshimakushiroobihironanporoiwamizawaniikappukunneppufukushimanakasatsunaitoyourakuromatsunaiakabirakamisunagawashibechaurakawakamifuranonakatombetsuasahikawashimokawakayabeokoppebiratoriabashirisaromaatsumanumatahidakabifukamukawamikasahorokanaitoyotomisarufutsuhigashikawaishikarikitamiyoichiesashiiwanaitomariminamifuranoakkeshifuranotoyakoyakumootoineppushikaoishiraoinemuronayorohaboroashorobihororishirifujiutashinaihokutotakasuebetsuurausuassabukikonaishimamakinaiedatetoyabieinikiesanuryuoumuteshikagarikubetsuashibetsukimobetsuaibetsutobetsusobetsuembetsushimizuchippubetsurishirihokuryuhoronobeshintokutsubetsushibetsuhonbetsumombetsutsukigatakuriyamakoshimizushiriuchikutchanmurorannoboribetsukamishihorowassamushinshinotsukembuchiwakkanaikamoenaikiyosatotakinoueshikabesunagawafukagawanakagawatakikawakamikawahigashikagurahamatonbetsumatsumaemoseushirankoshishakotanimakanemashikeotofuketomakomaisandatambaitamiawajikasaiasagoshisoonoakoyashirotoyookaminamiawajiinagawafukusakitakasagokamigorikasugaharimayokawaashiyahimejiakashitaishiaogakisannantakinosumototakarazukanishinomiyashingugoshikinishiwakiyokatakaaioimikisayoyabukawanishiamagasakisasayamashinonsenkakogawaichikawakamikawatatsunotsukubaiwamaogawaasahisakaitokaioaraiitakobandodaigosuifuinaamikasumigaurakashimaomitamayachiyoshimodatetomobetoridehitachinakainashikisakuragawakasamayawaramoriyahitachiomiyanamegatayamagatahitachikamisuushikutakahagiibarakitonekoganakasowayukimihojosomitoryugasakishimotsumafujishirotsuchiurachikuseihitachiotashirosatotamatsukuriuchiharashikahakuinanaotsubatawajimakahokukawakitatsurugikaganominotosuzuuchinadakomatsuanamizunakanotohakusannonoichikanazawaiwateshiwafudaikawaimoriokaofunatohanamakikuzumakikitakamininohekunoheyamadayahabasumitaichinosekitanohatahiraizumirikuzentakatajobojiotsuchihironomiyakoiwaizumikarumaiichinohenodakujitonooshushizukuishifujisawamizusawakamaishikanegasakimannoutazukotohiraayagawazentsujihigashikagawauchinomikanonjisanukimarugamemitoyotakamatsutadotsunaoshimatonoshoakuneamamiizumihiokiyusuikinkoisasookouyamanakatanekagoshimakanoyaisenkawanabeminamitanemakurazakitarumizunishinoomotematsumotosatsumasendaioimatsudaayaseebinamiurazushinakaiodawaraiseharasagamiharahakoneaikawakaiseiatsugitsukuihadanoyamatoyamakitazamaoisochigasakininomiyayokosukakamakuraminamiashigarafujisawasamukawakiyokawahiratsukayugawaraokawaumajikochitsunootoyoakiinonishitosayasudahidakamiharasakawaniyodogawahigashitsunokagamigeiseisusakiotsukinaharisukumomurototosakamiochitoyotosashimizumotoyamanankokunakamurakitagawayusuharaogunichoyoukiasoutoozugyokutoamakusamifunetakamoriyamagaminamataminamiogunikikuchisumotoyamatonagasumashikiaraokumamotokamiamakusanishiharayatsushiroayabeseikasakyoideineujinakagyokameokakyotangokyotanabekyotambaminamiyamashiroyamashinatanabeyawatawazukaminaminantanmiyazuhigashiyamafukuchiyamakitamukokamojoyokizumaizuruujitawaraoyamazakinagaokakyokumiyamakawagoeinabeshimameiwaasahitaikiudonoisetsukisosakikuwanamihamamiyamasuzukatamakimisuginabarikumanokomonominamiisewataraitobakiwatakikihotadomatsusakayokkaichikameyamaureshinoishinomakishichikashukuohirataiwaosakizaohigashimatsushimashikamaiwanumashibataogawaraonagawakawasakiseminemarumoriminamisanrikukakudamuratawakuyatomiyanatoriwataritagajomisatotomekamirifushiroishimatsushimayamamotoshiogamafurukawahyugaebinotsunosaitoayakushimanobeokakitauramiyazakitakazakigokaseshiibamimatashintomikunitomikitakatakobayashikawaminamitakaharukijotakanabemiyakonojonishimeranichinankitagawakadogawamorotsukakisofukushimaminamimakisakaeobuseikedaogawamiasaokayaasahiotakiotarichinoinaomichikumakomaganechikuhokukaruizawayasuokaooshikaikusakaminamiaikitogakushimatsukawakawakamitateshinatakamorikitaaikishiojirimiyadahakubaiizunaiijimaiiyamamiyotasuzakayasakatoguraookuwanagawaminowahirayayamagataminamiminowafujimiomachisakakitakaginaganonakanosakuhokomoronagisoshinanomachiwadauedaiidaharasuwatomiachiaokianankisosakunozawaonsenagematsutakayamashimosuwamatsumotoyamanouchinakagawamochizukiazuminotatsunoobamaomuraseihiunzenosetofutsuikichijiwanagasakiisahayahasamisaikaikawatanasasebohiradokuchinotsugototogitsutsushimashimabarashinkamigotomatsuurayamazoekashibaikomakawaitenrioyodosangokoryoudaojiikarugayamatokoriyamatenkawakatsuragikurotakikawakamimiyakemitsuetakatorikamikitayamayamatotakadahegurishinjokanmakisakuraitawaramotogoseoudanarasoniandokawanishishimoichihigashiyoshinokashiharashimokitayamanosegawayoshinomintsivorytopazsakuragehirnsumomoaseinetopalmail-boxmokurenyoitamuikaojiyagosensanjoaganomyokoseiroagaomishibataniigatanagaokamurakamiuonumayuzawakariwatagamitainaitsunanminamiuonumatochioyahikojoetsuseiroukamosadoizumozakitokamachiitoigawasekikawakashiwazakitsubamemitsukekokonoesaikiusukibeppuusahimeshimakunisakihasamataketatsukumihitaoitahijikusuyufukujukamitsuebungoonobungotakadaibaraniimibizentsuyamaokayamakasaokahayashimayakagemaniwaakaiwamisakishinjotamanotakahashikibichuowakesojanagishookumenannishiawakurakurashikiasakuchisetouchikagaminosatoshotomigusukunakagusukuyaeseizenaurumaiheyaaguniogiminanjokinminamidaitokitanakagusukuyonaguniokinawaishigakikunigamiurasoekadenataramahiraraginozataketomishimojizamamitonakiitomanhigashimotobuyonabarugushikamionnanahanagohaebarukumejimakitadaitonakijinnishiharayomitanginowantokashikiishikawaikedasuitaminohizuminishisakaikananabenodaitoosakasayamayaokishiwadatadaokakaizukatondabayashichihayaakasakakumatorikadomasayamahigashiosakashijonawatehirakatataishimisakitajirihannansennankatanotoyonominatosettsuhigashiyodogawaibarakinosekitachuohigashisumiyoshifujiiderakashiwaraizumiotsutoyonakamatsubaramoriguchiizumisanoshimamototakatsukineyagawahabikinotakaishikawachinaganoyoshinogarikamiminearitaouchiimarihizenogikashimaariakekiyamafukudomikitagatakitahataomachigenkaikanzakinishiaritakyuragisagataratosutakushiroishikaratsuhamatamakouhokukawagoeyoshidasatteogoseirumaasakaurawaogawaniizaomiyayoriiotakishikihonjooganohannohanyuinasaitamaokegawaarakawayoshikawayokozehasudasayamahidakafukayachichibuiwatsukiryokamiyoshimikamiizumifujimiwarabiranzanmiyoshiminanoyashiosakadosugitomisatohigashichichibutodasokakukiyonokazoshiraokakasukabekounosukawajimatsurugashimamiyashirokitamotohatoyamamoroyamahatogayakumagayakawaguchinagatorokamisatomatsubushinamegawatokigawakamikawafujiminohigashimatsuyamakoshigayatokorozawas3isk01isk02ryuohkoseikonanaishorittotakashimamaibarahikonetorahimenishiazaikokagamokotoyasuotsukusatsunagahamamoriyamatoyosatotakatsukinotogawaomihachimanhigashiomiakagiunnanizumogotsuamayatsukakakinokimatsuehamadamasudahikawahikimiokuizumoyasugiyakumomisatotamayuohdahigashiizumookinoshimanishinoshimatsuwanoshimaneshimadafujiedayoshidashimodagotembaiwataatamikosaiyaizuitoizumishimahaibaramakinoharaomaezakikawanehonkannamisusonohigashiizufukuroinumazukawazufujiaraishizuokahamamatsushimizuizunokunimatsuzakimorimachiminamiizunishiizukikugawakakegawafujikawafujinomiyaujiietsugaoyamayaitaohiranikkoashikagakuroisokanumasakurashioyakarasuyamamotegiichikaikaminokawatochigihagamokanogisanobatonasumibunasushiobaranishikatautsunomiyaiwafunemashikoshimotsukeohtawaratakanezawaitanokomatsushimatokushimaichibaminamiaizumiwajikikainanmiyoshinarutomimamugiananmatsushigesanagochishishikuinakagawamachidachiyodakomaefussainagitaitochofufuchuomeotahigashiyamatotoshimaokutamaaogashimakodairaedogawaarakawahachiojishinagawatachikawashibuyasuginamihinodekiyosesumidaoshimanerimamitakahamuraadachinakanomizuhobunkyomegurominatokoganeihigashikurumekokubunjihigashimurayamamusashimurayamatamakitahinochuokotokatsushikakouzushimaogasawaraakishimakunitachishinjukusetagayamusashinohachijoitabashiakirunohinoharachizunanbukotouramisasawakasayonagokogehinoyazutottorinichinansakaiminatokawaharaoyabetairainamiasahinantoimizufuchutakaokakurobeyamadajohanatoyamatonaminyuzenfunahashinakaniikawanamerikawaunazukitogahimiuozufukumitsutateyamakamiichiiwadearidayuasainamitaijikatsuragiaridagawatanabemihamahidakakainankiminomisatoshingushirahamakamitondayurakozakoyagobokitayamawakayamakudoyamahashimotokushimotokozagawahirogawakinokawanachikatsuurarsuseroeoishidasagaeoguniasahinagaitendonanyoobanazawanishikawasakataohkuratozawamikawamamurogawayamagatafunagatatakahatashonaishinjokahokuiideyuzakawanishitsuruokakaminoyamayamanobeshiratakamurayamanakayamakaneyamahigashineyonezawasakegawamitouubeyuuabushimonosekitabuseoshimatoyotaiwakunihikarishunannagatohagihofukudamatsutokuyamashowadoshitsurunanbukoshukaiminami-alpsnirasakikosugeotsukioshinohokutominobuyamanashifuefukichuokofuichikawamisatoyamanakakonakamichitabayamanishikatsuranarusawafujikawahayakawafujiyoshidafujikawaguchikouenohara長野京都岐阜大阪三重群馬千葉滋賀佐賀奈良adednelgaccogogror秋田愛知高知埼玉沖縄栃木熊本岩手青森山梨新潟島根鳥取長崎香川宮城石川大分宮崎茨城山口兵庫山形徳島広島福島福岡岡山富山静岡愛媛福井東京xn--4it168dhatenadiaryxn--vgu402ckawaiishophatenablogcocottenamaste北海道penneehimeiwateversestabachibashigagonnagunmapermahaccaakitaosakauh-ohblushkochiaichifukuikuroncapooitigohyogotokyokyotopunyuthickcheap0t00g00j0mie2-ddaapyawjg0amfemsubxiiboomoobutchueekpgwrgrherskrboyrdyupperunderflierchipsmydnsheavyangryhippygirlyrulez神奈川鹿児島和歌山bambinaxn--nit225kokayamasaitamaxn--k7yn95exn--1lqs03nsapporoparasitelolipopmcxn--efvn9sniigatafukuokatokushimafukushimahiroshimakagoshimafakefurokinawaxn--8pvr4ucoolblogxn--0trq7p7nnkawasakinagasakimiyazakichilloutxn--8ltr62kxn--klty5xpeeweezombiecutegirlxn--rny31hxn--uuwu58axn--ntso0iqx3axn--djrs72d6uytoyamanikitanyantakagawamimozanagoyaboyfriendxn--2m4a15egreaterchowderegoismyamagatafashionstorexn--elqq16hxn--pssu33lsendaimiyagixn--rht27zpecoriaomorisaloonwatsonvivianxn--djty4knobushipigboatnaganopinokoxn--f6qx53asadistvelvetsecretxn--5js045dchicappayamanashiibarakidigickgirlfriendxn--1lqs71dmongolianxn--c3s14mxn--qqqt11mtochigixn--5rtq34kparallelo0o0mondkobesagabonadecaoitanarafoolkilldecimainhiholomosblokilociaoundopupugifutankcrapflopnooroopsmodsholyjeezstripperpepperbittershizuokaxn--rht3dkitakyushureadymadeicurusversusmatrixxn--rht61ehungryfloppygloomycrankyhandcraftedlittlestarxn--klt787dxn--kltx9awhitesnowsunnydaytottorilovepoptheshopbuyshopxn--5rtp49cxn--d5qv7z876cwebaccelxn--kbrq7oxn--4pvxsxn--1ctwolovesickkumamotocatfoodxn--tor131oyokohamawakayamatonkotsuxn--ehqz56nxn--uist22hxn--6btw5axn--kltp7dyamaguchifrenchkisspussycatxn--4it797kxn--uisz3gbabybluexn--zbx025dnetgamersxn--7t0a264ckanagawaxn--6orx2rishikawaxn--ntsq17ghalfmoonschoolbusjellybeanxn--mkru45iusercontentlolitapunkxn--32vp30hsakurastoragehokkaidoshimanecandypopbabymilksupersaleweblikeraindropbackdropwebsozaikikirarahateblodaynightmeneacsccogoormobiinfoaeusxxorgmilcomnetedugovorgcomnetedugovbizinfotmprdorgmilcomnomedugovassnotairespresseassocoopgouvveterinairemedecinpharmaciensorgnetedugovtraorgcomedurepgovmeneperekgacscaiiocogoitoresmshsseoulbusanulsandaeguc01milvkimmvchungnamjeonnamjeonbukeliv-dnsgyeonggijejueliv-cdnincheondaejeongangwongyeongbukgwangjuchungbukgyeongnameliv-apicoeduindorgcomembnetedugovorgmilcomnetedugovjcloudorgcomnetintedugovperbnrinfocooyorgcomnetedugovethipfscanvamypepethw3sstorachakeeneticjoinmcinbrowserdwebcyonnftstoragemyfritzaemewphlxachotelltdorgcomwebsocschngonetintedugrpgovassnomgacsccoorgnetedugovbizinfo123websiteidorgmilcomasnnetedugovconfidmedorgcomplcschnetedugovaccoorgnetgovpresstmassoirseproxaccosoundcasthoptocraftvp4c66orgnetedugovitsxwxmcdirmyboxbarsyedgestacksynologylogintoopencloudnohostwebhopdiskstationi234tcp4hoocgroknoipprivmydsddnsdnsforlohmustransipdscloudfilegear-sgbrasiliafilegearframerbarsybarsyonlinecoprdorgmilcomnomedugovinforgcomnetedugovnameacprorgcomartnetedugovpresseinfoassoinstgouvorgnycedugovbarsydscloudjuorgcomnetedugovminisiteaccoororgcomnetgovorgmilcompronetintedugovbizmuseumnameinfoaerocoopaccoorgcomnetintedugovbizcooporgcomgobneteduorgmilcomnetedugovbiznameaccoorgmilneteduadvgovcoorgcomnetaltgovforgotherhiskeeneticispmanagernomassoprod5476132eastasiacentraluswesteuropewestus2eastus2pnortheurope-01newzealandnorth-01southindia-01southcentralus2-01norwaywest-01eastus2-01westus2-01australiaeast-01italynorth-01israelnorthwest-01swedencentral-01westeurope-01centraluseuap-01taiwannorthwest-01uaecentral-01northcentralusstage-01israelcentral-01mexicocentral-01canadacentral-01austriaeast-01germanywestcentral-01francecentral-01ukwest-01denmarkeast-01polandcentral-01eastus-01westus-01swedensouth-01eastus3-01westus3-01brazilsouth-01centralus-01francesouth-01australiacentral-01westindia-01uaenorth-01jioindiacentral-01canadaeast-01belgiumcentral-01spaincentral-01koreacentral-01chilecentral-01qatarcentral-01westcentralus-01eastus2euap-01norwayeast-01southafricanorth-01brazilsoutheast-01germanynorth-01switzerlandnorth-01switzerlandwest-01japanwest-01southafricawest-01japaneast-01eastasia-01indiasouthcentral-01taiwannorth-01centralindia-01uksouth-01southcentralus-01northcentralus-01eastasiastage-01indonesiacentral-01australiacentral2-01australiasoutheast-01malaysiawest-01koreasouth-01southeastasia-01southeastus5-01northeastus5-01jioindiawest-01rucdnwest1-usfra1-desandboxjls-sto1jls-sto3jls-sto2aglobalabglobalsslmapprodfreetlsmapvpslon-1lon-2ny-1fr-1sg-1ny-2paassnwebpaashostingjelasticnordeste-idcsocuserpagescwebfileblobservicebuscoreatlricnjsjelasticwebsitestoragesezagbinruhuukjptsmyspreadshopmynetnameakamaiorigin-stagingfrom-coipv64dynv6cdn77serveblogadobeaemcloudhicamsprytdnsupno-ipownipde5ovhicpfirewall-gatewaysytesmypsxbarsyusgovcloudapimyamazemyradwebakamaihdsaveincloudfastlylbfrom-lasubsc-paysquare7in-the-bandblackbaudcdnhomelinuxoninfernoctfcloudservebbsdns-dynamiccloudfrontakamai-stagingipifonyham-radio-opsenseeringclickrisingcommunity-profrom-nylocalcertgrafana-devedgesuite-stagingcloudflareanycasteating-organicatlassian-devmydattofeste-iplocaltotorprojectknx-serveredgekeycloudflareglobalcloudyclustercasacamserveftpakamaized-stagingakamaiorigindns-cloudmyeffectboomlabotdashbuyshousestwmailhetemlazure-mobilein-dslthruhereredirectmedynuddnsbouncemesupabaseluyanicloudappakamaicloudfunctionsdebiannhlfanpgafanstatic-accessin-vpnmysynologymafeloappudohomeftptrafficmanagersiteleafseidatmemsetcloudflarecloudaccesskeyword-onazure-apiis-a-chefdoes-itgets-itwebhopselfiphomeipkicks-assedgesuitewindowsserver-ontunnelmolemydissentscrapper-sitecloudflarecnuni5srcfggffiobbzabchrsndenodynuopikddnsvpndnsakadnselastxkinghostvps-hostfastlyhomeunixazureedgeshopselectdontexistmyfritzcloudjiffyalwaysdatasells-itsquaresbroke-itazurefddattolocalat-band-campmeinforumfamilydsazurestaticappsdefinimabplaceddnsaliasdynaliasnow-dnsblogdnsroutingthecloudendofinternetdsmynasakamaiedgemymediapcadobeio-staticakamaiedge-stagingakamaihd-stagingddns-ipprivatizehealthinsurancelive-onkrellianschokokeksmassivegridmysecuritycamerarackmazeserveminecraftfrom-azis-a-geekakamaizedmoonscaleoffice-on-theusgovtrafficmanageradobeioruntimeedgekey-stagingreserve-onlinechannelsdvrdnsdojousgovcloudappcdn77-sslapps-1and1podzoneazurewebsitesdynathomescaleforceyandexcloudvusercontentisa-geekcdn-edgescoaemalcesappwriteazimuthtlonarvobuiltwithrocketnoticeablestorecomwebrecnetperotherfirminfoartslgdloncogoiltdorgmilcolcomplcschgenngonetedugovbiznamefirmmobiacincoorgmilcomnomwebgobnetintedubizinfocomyspreadshopdemongovtransurl123websitehosting-clusterkhplaycistrongsnesosvalervålerxn--vler-qoaossandeheroysandeherøybøboheroyherøyxn--hery-iraxn--b-5gavalerbøboxn--b-5gasandesandexn--hery-iraxn--vler-qoavålerhåreålaahavaofsfvfhlolnlalrlhmfmtmahcostntbuåstrmreigersundmyspreadshopgálsáeidsvolltingvollgildeskalflorøvadsøvardøvanylvenxn--bhccavuotna-k7astrandaxn--kvnangen-k0axn--sknland-fxaxn--mosjen-eyarakkestadhyllestadnannestadvevelstadvaapstenordre-landsondre-landsøndre-landtjieltexn--vrggt-xqadsør-aurdalsor-aurdalheradstordmoldefordeførdeseljefedjeryggehemnexn--krehamn-dxasognegranesøgnebrynetjomevallebykletokkegiskedovretjømehobølvoldasaudatolgasømnaviknadønnasomnadonnatranafrananesnaraumasmolatrænafrænalesjasmølaørstaorstahitrafloraaukraloppafrøyarissasnasahalsagalsaromsaraisaráisafroyasnåsagronghobolfjelltydalårdalardalaskimharamkraanghkekråanghkesorumbarumhurumbærumsørummodumsálátbálátfrognbjugnvåganvagangulenskienløtenlotenstrynvefsnxn--merker-kuaskaunsveiobømlobomloskjåkvardoflorovadsosalatbalatsálatklæbuklabuselbubarduulvikskjakklepprisørxn--nttery-byaeflåeidflahofmilgolholsellomskifetvikdepvgsfhsaskerrisorhamarasnesåsnesrørosrorosxn--slat-5namasoynaroyvaroyluroydyroyaskoyradoyandoyrodoymeloyradøyandøyrødøymeløyaskøylurøydyrøymåsøyværøynærøyhoylandethøylandetdivtasvuodnalørenskoglorenskognesoddtangenxn--tjme-hraxn--smla-hraxn--stjrdal-s1aunjargalillehammerunjárgaxn--hamary-fyadavvenjargaxn--bearalvhki-y4a123hjemmesidegjerdrumxn--brnnysund-m8acxn--tnsberg-q1axn--mlatvuopmi-s4axn--snsa-roaxn--skierv-utaxn--brum-voatysfjordkvafjordeidfjordkvæfjordsongdalenmjondalenmjøndalenxn--gls-elackragerogáŋgaviikagangaviikasørreisasorreisasør-varangersor-varangerxn--risr-iraskiervaxn--frna-woaxn--trna-woakvinesdalleksvikleirvikrøyrvikroyrviksvelvikvenneslaevje-og-hornnessandnessjøenmarnardalvindafjordsandefjordenebakksnillfjordullensvangxn--trany-yuabrønnøysundnamsskoganaustevollxn--stjrdalshalsen-sqbnord-aurdalnord-frontrøgstadtrogstadgrimstadflakstadgjerstadxn--sandy-yuaxn--leagaviika-52bnore-og-uvdalvegarsheixn--rlingen-mxaxn--ggaviika-8ya47hvegårsheikarlsoykvitsoymasfjordenhamaroyinderoyosteroydavvenjárgasauheradguovdageaidnuxn--vre-eiker-k8abronnoysiellakkrødsheradkrodsheradkvinnheradbrønnøyxn--mtta-vrjjat-k7afxn--lrenskog-54akvitsøyvárggátkarlsøyosterøyinderøyhamarøybronnoysundxn--aurskog-hland-jnbbahccavuotnabáhccavuotnagiehtavuoatnastor-elvdalmidtre-gauldalxn--gildeskl-g0akarasjokevenassixn--bievt-0qaxn--yer-znalebesbynessebyxn--hbmer-xqamalselvmålselvxn--unjrga-rtamøre-og-romsdalmore-og-romsdalhareidmelandørlandorlandstrandålgårdsolundalgardafjordåfjorddielddanuorrikautokeinoxn--stre-toten-zcbskodjeaejriestangeliernebamblestokkefauskesnåasesnaasekongsvingerlangevagberlevagxn--flor-jrahattfjelldalostre-totenøstre-totenvestfoldxn--mely-iraálaheadjualaheadjunordreisaxn--troms-zuaxn--lgrd-poacporsangerflatangerstavangerleikangerbremangersamnangergieldakarasjohkaxn--rdy-0nabfrostautsirasnoasatromsaxn--sr-aurdal-l8aflekkefjordjølsterjolsteraremarkhedmarknååmesjevuemienaamesjevuemiexn--vard-jrarollagmeråkermerakerorskogørskogxn--bdddj-mrabdákŋoluoktaxn--osyro-wuaaknoluoktatrysilskjervøymandaljondalbindalrindalmeldalsuldalorkdalsigdalalvdallærdalhurdalsirdalverdallerdallardaloppdalåseralaseralhadselkragerødivttasvuotnaoverhallasteinkjerxn--hnefoss-q1askedsmokorsettromsøxn--dyry-iravestre-totenmuseumxn--sandnessjen-ogbrahkkeravjufylkesbiblbájddarbajddarxn--laheadju-7yarennesøyxn--koluokta-7ya57hxn--hgebostad-g3aleirfjordstorfjordbalsfjordbåtsfjordbatsfjordmuosátbievátloabátkárášjohkanøtterøyxn--mjndalen-64anordkappláhppilahppialstahaugsiljanverranrøykenroykenhaldenlyngenbergenhortenhønefosshonefosstroandinbeiarnvarggatosoyroosøyrotromsoidrettmuosatbievatruovatloabatvoagattynsetnessetxn--indery-fyaskánitskanitraholtråholtxn--ystre-slidre-ujbandebusarpsborgbearduxn--karlsy-fyahordalandjorpelandjørpelanddeatnuringsakersør-odalsor-odalxn--slt-elabringerikeaudnedalnittedalnissedalhemsedalslattumsurnadalxn--blt-elabelverumstjørdalnaustdalhjartdalgjøvikfyresdalhasviknarviklarvikgjovikmalvikgamviklenvikporsgrunnstjordalengerdaldrobakdrøbakxn--msy-ula0hvestvagoyxn--vgan-qoaxn--ryken-vuaxn--lten-graxn--stfold-9xaxn--hpmir-xqaxn--lury-iramálatvuopmimalatvuopmitysværkirkenesbirkenesmoskenesbáidárxn--fjord-lraxn--rdal-poabahcavuotnabáhcavuotnaxn--frde-gralindåsbearalvahkixn--hobl-iraráhkkerávjuxn--loabt-0qavågåáltábodøsundlundraderådeetnetimeholeauregrueoddavagavegaranatanaarnasolasulaaltalekafusavangbergkvamåmliamlibokntinnroangranosenoslobodorøstroststatåmotamotivguprivøyeroyerliermossvossxn--nvuotna-hwalusterlunnermarkerhábmerhabmerhvalerfjalerxn--rholt-mratysvarbaidarfitjargaularhápmirhapmirmelhusfosnesøksnesoksnestysneshemnesevenesflesbergeidsbergtonsbergtønsberglindasxn--sndre-land-0cbnamsosxn--srum-graøystre-slidreoystre-slidrevestre-slidretrondheimbalestrandxn--langevg-jxaaustrheimxn--skjk-soavagsoyaveroysandoykarmoyfinnoytranoyvestbytranbysykkylvenxn--hyanger-q1aspjelkavikandasuoloxn--fl-ziaxn--drbak-wuastathellexn--sr-varanger-ggbtelemarkxn--bhcavuotna-s4axn--porsgu-sta26fčáhcesuolocahcesuoloakrehamnåkrehamnsandøykarmøyfinnøytranøyvågsøyaverøynamdalseidxn--lesund-huabadaddjaxn--vegrshei-c0axn--btsfjord-9zagildeskålporsanguxn--trgstad-r1anávuotnanavuotnahammerfestxn--sgne-graxn--brnny-wuacibestadharstadnarviikaevenáššivestnesgjemnessandnesagdenesrennesoyxn--avery-yuaxn--tysvr-vrabearalváhkikongsbergspydebergrandabergxn--andy-iradavvesiidaxn--krdsherad-m8aporsáŋgufredrikstadbjerkreimringeburennebuaurskog-holandnotteroyxn--vgsy-qoa0jxn--rmskog-byaskierváivelandbyglandfrolandaurlandforsandxn--bjddar-ptamidsundålesundalesundfetsundfarsundovre-eikerøvre-eikerakershusxn--moreke-juasørfoldøstfoldostfoldsorfoldhøyangerhoyangerlevangerorkangertanangerxn--vestvgy-ixa6olillesandulsteinxn--rennesy-v1agranvinskjervoyxn--klbu-woalavagisxn--h-2faxn--ryrvik-byakafjordkåfjordseljordfolkebiblxn--gjvik-wuajevnakerxn--kfjord-iuabudejjuxn--kranghke-b0axn--davvenjrga-y4axn--rland-uuaxn--ldingen-q1axn--mlselv-iuaxn--rady-iraxn--linds-prabrumunddalxn--ygarden-p1amo-i-ranaeidskogrømskogromskoghjelmelandxn--finny-yuaxn--sr-odal-q1axn--skjervy-v1aballangenkvanangenkvænangengratangenxn--hmmrfeasta-s4acvossevangensuohkanxn--rde-ulaxn--mli-tlaxn--ksnes-uuanordlandskanlandskånlandsortlandfuoiskuxn--rros-graxn--hcesuolo-7ya35bxn--eveni-0qa01gagaivuotnagáivuotnaxn--seral-lradrammenmodalenmosjoenjan-mayentorskensteigengloppenxn--snes-poamatta-varjjatxn--sr-fron-q1aomasvuotnajessheimbådåddjåxn--krager-gyaxn--kvfjord-nxaxn--asky-iraxn--snase-nraxn--bidr-5nacholtålenxn--vads-jraxn--jlster-byamosjøenxn--rst-0nastavernxn--ostery-fyaxn--oppegrd-ixaxn--sknit-yqaxn--risa-5naoppegårdskiptvetrendalenholtalenxn--mot-tlaxn--lhppi-xqaxn--holtlen-hxaxn--srreisa-q1akopervikxn--muost-0qaxn--bmlo-grahokksundkvalsundegersundxn--karmy-yuaullensakerxn--hylandet-54axn--kvitsy-fyaxn--bod-2nalangevågberlevågkristiansandxn--rsta-frahornindalstjørdalshalsenstjordalshalsensandnessjoenhámmárfeastaxn--lrdal-srasør-fronsor-fronnord-odalkristiansundmátta-várjjatvestvågøynesoddennotoddenbuskerudøygardenoygardensalangenlavangenralingenrælingenlodingenlødingenleaŋgaviikalaakesvuemieleangaviikauenorgexn--srfold-byaaskvollxn--rskog-uuaxn--nry-yla5gxn--vry-yla5ghammarfeastaxn--rhkkervju-01afxn--givuotna-8yakommunekrokstadelvanedre-eikerhagebostadhægebostadxn--berlevg-jxakviteseidxn--s-1faxn--l-1faxn--nmesjevuemie-tcbafuosskomoårekemoarekexn--lt-liacxn--jrpeland-54asvalbardoppegardholmestrandtvedestrandsogndalsokndalarendalsunndalfolldalxn--krjohka-hwab49jlyngdaletnedalnorddalsaltdalgausdalskedsmovaksdalgjesdalstordalxn--frya-hraaarbortedrangedalxn--smna-graaurskog-hølandxn--vg-yiabtjeldsundhaugesundlindesnesxn--mre-og-romsdal-qqbxn--dnna-gradyntmpheremerseineshacknetenterprisecloudmineaccomaorimāoriorgmilcriiwigennetschoolhealthkiwigovtgeekxn--mori-qsacloudnsparliamentcomedorgcompronetedugovmuseumwebsitekinservicebarsywebsitebuildereerobookheimdnsleapcelleero-stagetechcrscsslorigingohomecdbedeeeiemesecabgngilnlalplchfisiincnnoroptatitmtltruauhulumkdkukskjplvtrgrfrkrhrusesismycynzcznetinteduassoososcloudstgbetaaezaeuhkusjswzhatenadiarycdn77hoptozaptois-a-knightmyftpno-ipjpnddnssdpdnsspdnsbarsysweetpepperis-a-bruinsfanis-very-sweetservegameis-a-soxfanhomelinuxcdn77-secureservebbsmisconfusedwebredirectblogsitefreedesktopcouchpotatofriestoolforgeaccesscamis-lostreadmyblogsmall-webfedorapeopleserveftpis-a-celticsfanmywirepotagertwmailin-dslsellsyourhomeread-booksfreeddnscable-modemis-savednflfanufcfanmlbfanstuff-4-saleendoftheinternetin-vpnmy-firewallhomeftpis-localis-a-chefboldlygoingnowherewebhopselfipkicks-assroxatunkcamdvrfedoraprojectgotdnsdvrdnsdyndnspubtlspimientahomeunixdontexistfedorainfracloudwmflabsfspagesbmoattachmentsteckidsfamilydsdnsaliasdynaliasnow-dnscloudnsdoomdnsduckdnsblogdnshomednsroutingthecloudendofinternetdsmynasip-dynamicpoivronhttpbinmyfirewallis-very-evilmysecuritycamerais-a-linux-userwmcloudis-a-geektuxfamilyis-a-candidatedoesntexistis-very-badhobby-sitegame-hostaltervistais-foundis-a-patsfandnsdojohepforgepodzonedynservcollegefanis-very-goodfrom-meis-very-niceisa-geeknerdpolacmedsldingorgcomnomgobabonetedugintapleskaemhlxmyboxrockyprvcydeuxfleurssolidresvibekitprodomgspdnscodebergheyflowstatichostlinkyhostmymagicorgmilcomnomgobneteduorgcomeduiorgmilcomngonetedugovcloudns1337ngrokacorggogfamcomwebgobnetedugokgopgkpgovgosbizpasaugumicsopozpapuwmwsrprusiskwpspkppspkmpspokeoiawsawifoumsdnskokwpmuppuppsppiwwiwoowuzswkzoschrzpisdnwzmiuwwitdpssewsseumigugimoirmpinbwinbwiihupporzgwgriwupowwskrwioswuozstarostwokonsulattmpccopruszkowmyspreadshopostrodakartuzyopolegminamediaustkazgorajgoraolawailawalomzawloclradombytomjaworznotargilubinkoninzagantorunkutnokepnonakloczestsopotsanokturekplockslasksklepzarowlukowmedaidgdaorgmilrelcomnomatmgsmartneteduelkgovwawsossexbiztgorysejnytychypomorzeboleslawiechomesklepsdscloudunicloudzakopanelegnicarawa-mazbydgoszczswidnikkrasnikwloclawekbielawamragowograjeworealestatebeskidykaszubymalopolskaprzeworskswiebodzinlecznadfirmaszkolawarmiagdyniamiastakazimierz-dolnymalborkswidnicadlugolekaostrolekapodlasieelblagtravelsimplesitezachpomormielecszczecinnieruchomosciwalbrzychlezajsklublinbedzinpoznanwielunmielnooleckostarachowicedkontopowiatwroclawrybniksuwalkileborkslupskgdanskostrowwlkptarnobrzegtourismwegrowkrakowglogowyou2pilanysamailwrocinfoagroautobeepshoppriviqhslapypiszlodzcfolksecommerce-shopmazurypulawyskoczowrzeszowpomorskiezgierzkaliszolkuszlowiczostrowiecsosnowiecmazowszewodzislawbialowiezazgorzeleckatowicepabianicejelenia-gorawolominkarpaczsieradznowarudaczeladzkonskowolaskierniewiceswinoujscieturystykabieszczadycieszynketrzynolsztynbialystokbabia-goraprochowicewarszawastalowa-wolapolkowicegorlicegliwiceponiatowalimanowalubartowaugustowkobierzyceopocznognieznoszczytnokolobrzegshoparenapodhalebielskoklodzkostargardcoshipatwithplayitownnamecoorgnetedugovacorgcomproestnetedugovbiznameislaprofinfoprodrechtngrokmedaaaacacpaenglawjurbarenterbarsykeeneticavocatacctcloudnsorgcomsecplonetedugov123paginaweborgcomnetintedugovnomepublidkinbarsygovx443cloudnsorgmilcomnetedugovcooporgmilcomschnetedugovnamecomcannetlibassoaemclantmcontstoreorgcomnomrecwwwbarsyfirminfoshopartsv6stackitmyddnswebspacelima-cityacincooxorgedugovbarsybrendlyhbvpsvpsspectrumlandinghostingacppmordoviamcprecbgorgmilcomspbnetintedumsknovgovbirrasmcdirmytismircloudvladimirnalchikadygeyamarinepyatigorskmyjinobashkiriaeurodirvladikavkazna4ugroznykustanaikalmykiacldmaildagestaniransmbuildcloudcanvaliaravalrwxwixdevelopmentappwritemigrationneedleverceldatabasestackitcodereplravendbsanityonporterlovableaccoorgmilnetgovcoopmedorgcompubschnetedugovservicemecomygovorggovtvmedorgcomnetedugovinfoedgfacbmlonihkutwpsryxzbdtmacfhppmyspreadshopbrandpartiorgcomfhvpress123minsidaitcouldbeworlanbibkommunalforbundfhskiopsyskomvuxkomforbnaturbruksgymnloginlineorgcomnetedugovenscaledeuusentsurgebotdaorgmilcomnetgovnowteleporthashbangbearlyplatformlovablebarsyshopwarebasehoplixbarsyonlinemsf5gitpagewawamscofigma-govcaffeinefigmacanvaceerosoltstscwputernippybarsysupportchatgptsquareomniweopensocialcpanelplaycodenotionnovecorewpsquaredpreviewjelecyonbyensrhtklivfastvpspieboxconvexmedusajsjouwwebheyflowplatformshdocsflowyloginlinemadethissourcecraftclouderaorgorgcomartedugouvunivmeorgcomnetedugovsurveysstatichfheiyumanusxs4allprojectmyfastubervibehostapp-ionosdeployagentmecoorgcomschnetedugovbizcncostoreorgmilcomneteduembaixadaconsuladokiraranohoprincipesaotomeheliohobarsystorebaseshopwaresellfyaisanityabkhaziavologdamordoviapenzalenugsochinavoiexnetspbmsknovnorth-kazakhstanashgabadkareliaarmeniageorgiavladimirnalchikivanovobukharaadygeyakhakassiakalugakrasnodarjambylaktyubinsktroitskbryanskobninskkurganazerbaijanpokrovskbashkiriatselinogradvladikavkazmurmansktulatuvamangyshlaktashkentchimkentgroznykaragandatermezarkhangelskkustanaikalmykiabalashoveast-kazakhstankaracoldagestantogliattibarsyredorgcomgobedumirenaccoorgjelasticdiscoursecleverappsschacmiincogoornetonlineshopcogoorgmilcomwebnicnetintedugovbiznametestcoorgmilcomnomnetedugovorangecloudpersoindorgcomfinnatnetgovensmincomtourismintlinfox0611orgmilcomnetedugovquickconnectvpnplusnettprequalifymeaddrmyaddrntdllwadlnctvavdrk12orgmilpolbeltelcomwebgennetedutskkepgovbbsbiznameinfocoorgmilcompronetedugovbiznameinfobetter-thanworse-thansakurafromdyndnson-the-webmymailerorgmilurlcomneteduidvgovmydnsgameclubebizmeneacsccogotvorhotelmilmobiinfovodteiflgplkmsmsbcckhincndnvncoztltmkckppzpdprvcvkvlvcrkrkscxuzchernovtsyrivneyaltaodesavolynrovnolutskltdinforgcomnetedugovbizvinnicazhitomirternopilpoltavakropyvnytskyizaporizhzhiasevastopolsebastopoluzhgoroduzhhorodkharkovkharkivvinnytsiakhmelnytskyizaporizhzhecrimeaodessazhytomyrnikolaevcherkassydonetskluganskluhanskkirovogradivano-frankivskchernivtsikrymkievkyivlvivsumyzakarpattiamykolaivcherkasychernigovkhersonchernihivdnipropetrovskdnepropetrovskkhmelnitskiyneacsccogoorusorgmilcomedugovmyspreadshopadimono-ipbarsybarsyonlinelayershiftnh-servretrosnubapicampaignservicelugaffinitylotteryweeklylotteryraffleentrygluglugsmeaccoindependent-inquestnimsitecopropymntltdorgplcschnetgovnhsbarsyindependent-commissionindependent-reviewpolicepublic-inquiryindependent-panelconnhospindependent-inquiryroyal-commissionoraclegovcloudappscck12libaws-govccphxcclibpvtparochchtrcck12libcceatonk12coglibtecgendstmusann-arborwashtenawcck12glghcck12sealibforksolympiabainbridge-islkeyporthoquiamyarrow-pointcentraliaport-townsendsequimport-ludlowrentonsilverdalebremertonredmondsheltonbellevueport-orchardport-angeleskingstonchehalisaberdeengig-harborseattlepoulsboidmdndsddemenegacalamaiavawapailalflnmdcncscohnhmihiviwiriinmntnmocoutvtctmtgunjokakwvnvprarorasmskstxwynykyazisadninsnngosrvis-bymircloudservernamepointtoenscaledland-4-salefreeddnsstuff-4-saleazure-apinoipdatabricksappscloudnsgolffanheliohostazurewebsitesgvorgmilcomgubneteducoorgcomnetd0egvorgmilcomnetedugovmydnsiacostoree12orgmilcomnomwebgobbibrectecnetintedugovraremprendefirminfoartseducok12orgcomnethidnsadidacaionioapsonlahanamhanoicamauhueorgcompronetintedugovbizbacninhtayninhhoabinhnamdinhtravinhhaiphongvinhlonghaiduongquangnamquangtrithuathienhuequangninhbacgianghaugiangquangbinhsoctrangbentrethanhphohochiminhdanangkontumhatinhkhanhhoathanhhoahealthgialailaocaiyenbaibackanngheanlonganphuyenphuthocanthodaklakdongnainameinfovinhphucdongthapkiengiangtiengiangquangngailaichaulangsonlamdongdaknonghagiangangiangcaobangbinhduongninhthuanbinhthuanbaclieuthaibinhninhbinhbinhdinhtuyenquanghungyenbaria-vungtauthainguyendienbienbinhphuocschbizputerorgcomnetedugovcloud66advisormypetsdyndnsxn--8dbq2axn--4dbgdty6cxn--5dbhl8dxn--hebda8bxn--80auxn--d1atxn--c1avgxn--o1acxn--o1achxn--90azhxn--55qx5dxn--uc0atvxn--od0algxn--wcvs22dxn--gmqw5axn--mxtq1mxn--12c1fe0brxn--h3cuzk1dixn--12co0c3b4evaxn--12cfi8ixb8lxn--o3cyx2axn--m3ch0j3axn--j1adpxn--90amcxn--90a1afxn--h1ahnxn--j1ael8bxn--h1alizxn--c1avgxn--j1aefxn--80aaa0cvacxn--41acaffeineexeopentunnelbotdashtelebitorgtmaccoagricorgmilnomwebnicngonetaltedugovlawnisschoolgrondaraccoorgmilcomschnetedugovbizinfoprg1-zeropstritonstackitlimazeropsaccoorgmilgovяспборгкоммскбизмирсамаракрымсочиакодпроргобрупрצהלממשלישובאקדמיהองค์กรธุรกิจรัฐบาลศึกษาทหารเน็ต教育網絡組織公司政府個人닷넷한국澳门新闻澳門联通家電嘉里招聘通販닷컴삼성コムგეбгрфеюadcdbdgdidmdsdtdaebedeeegeiejekemenepereseveyegabacalamanauavapaqasazacfbfafgfnfpfwftfbgcgagggegkgngmgsgpgvgtgugilmlnlalclglplsltlhmimjmkmmmomambmcmdmfmgmzmpmsmtmgbbblbsbecccacnclcmcvctcscmhkhghchbhthphshlinikifigiaibicivisikninhnmncnbngnsnpnvntnjoionomobocoaofodorosotoptstttytatbtetgtithtmtltrusuvuaucueuguhulumunufjdjbjtjsjlkmkhkfkdkcktkukskpkgpmpnpkpjpgqaqmqiqsvtvcvbvmvlvrwpwtwzwbwcwawgwkwmwtrsrprgrfrercrbrarnrmrlrkrirhrwsusrssspsgsesbsaslsmsissxmxaxcxuypysylymykygybycyuztzsznzmzkzdzczbzazελευ世界台灣购物公益点看臺灣网络書籍在线网站手机机构大拿游戏信息台湾谷歌慈善商标香港中国餐厅网址中國商城食品微博政务移动集团公司八卦商店健康网店政府时尚佛山中信娱乐广东企业homedepotengineeringاماراتrepublicankuokgroupversicherungchannelcitadelxn--pgbs0dhxn--b4w605ferdstatebankwebsitexn--mgb9awbf亚马逊淡马锡alibabaxn--ngbc5azdxn--mgbbh1axn--45br5cyltoshibabuildworldcloudtradeguideplacespacedancemoviephoneprimesmilebiblestyleappleazurestoreskypegripexn--l1accdrivelottehorsehouseleasechasereisestadahondaomegaaetnaamicaninjanokiamediadeltavodkaedekaosakapizzaslingemailgmailtirolshelltmallfinallegaltotalhotelamfamforumrehabmusicciticricohcoachwatchboschearthfaithirishmiamiarchidubaiguccipraxiみんなストアセールcanonsalononionnikonepsonkoelngreensevencrownikanoradioaudioweiboglobopromogalloyahoociscorodeovideomangobingotokyovolvolottokyotophotosmartsportquesttrusthyattjetztadultcymrubaidutushuxn--kprw13dubankclickblackmerckgroupsharpcheapnowtvxn--h2brj9cקוםհայоргсрбмонкомбелмкдқазрусукрمصرقطرعربكومdadcfdmedwedredphdthdbidpidkrdmsdltdiceonewmeglemoerwecfageacbanbambaaaammakianraspacpaaxawtfbcgaegongingaigvigorgdogdhlmilrilonlaolloluoljllcalgalnflafltelsrlfrllplkimibmcamcombommomifmabbjcbscbwebcabnabtabmlbpubabcbbcnecincpncllcstcwtcpwcnyckfhbzhovhmoiskiobisbitcifyituipinvinwinxincbnbcnmanfangdnmenrenkpnmtnyunrunfununobiojioriohbogmofooboooooacoecoceongoproartistottnttbbtcateatlatvetpetbetnethktmitfitintjothotgotdotbotprueduicujnjyouinknhktdkappsapgapmapdnptopgopllpjmpzipvipripesqtrvdtvitvdevmovgovhivnrwlawsewnewbmwwownowhowdvrftrmtrsfrbarcartvscrseusawsupsubssbsadsddsldssasbmsmlsxxxboxfoxgmxtjxsextaxbuyflydiysoyjoyskypaydaygayxyzanzbizwebersenerpokerlameractortatarsolarລາວคอมไทยtourslocusnexuslexusgiftsbeatsboatspartspressglassswissकॉमनेटtiresgivescodeshomesgamestunesshoescardswalesloansvegastoolsdealsautosparisファッションworkssucksrocksxeroxforexfedexpartylillymoneystudyrugbytoraytoday中文网xn--unup4y天主教飞利浦新加坡enterprises我爱你嘉里大酒店christmasxn--fct429kholdingsxn--8y0a063axn--mgbx4cd0ablifestyleabogadoallstatenetbankكاثوليكxn--s9brj9cxn--gk3at1ebestbuycharityxn--55qx5dmicrosoftpropertybasketballhomegoodscorsicajewelrygallerygrocerysurgerycountrybrusselsverisignferreroxn--czr694bhdfcbankcommbanksoftbankپاكستانپاکستانnextdirectالسعوديهالعليانxn--h2brj9c8cxn--80adxhksshikshaxn--mgbai9azgqp6jcuisinellabarclayscatholicxn--kpry57dcompanyxn--xhq521bblackfridayxn--mgba3a3ejtsandvikxn--d1acj3bacademydownloadمليسياxn--j1amhxn--w4r85el8fhu5dnraipirangaathletaxn--fhbeixn--mgbqly7cvafrzuerichxn--c2br7gஇலங்கைcontractorsxn--io0a7igraphicsinsurancetemasekxn--xkc2al3hye2amotorcyclesphotographydirectoryplumbingxn--vhquvclothingtrainingcleaningwilliamhilllightingxn--mgba3a4f16ashoppingcateringeducationokinawapicturesventuresproductionsxn--9et52uwalmartഭാരതംsupportrealestatecapitalonexn--nqv7fs00emaauspostfloristdentistxn--qxamgodaddybradescobargainsmitsubishikerryhotelsxn--9dbq2axn--3pxu8kimmobilienxn--fjq720axn--mgbtx2bholidaymckinseymadridbusinessbuildersxn--4gbrimмоскваالسعودیةcoffeedegreelacaixapartnersalsaceofficeabbvievoyageorangegeorgeonlinechromemobilekindlegoogleoraclecircleschulesecureinsurexn--mgba7c0bbn0aestatexn--mgbc0a9azcgcruisehangoutxn--vuq861bxn--42c2d9arexrothfirestoneuniversityxn--nnx388alifeinsuranceextraspaceонлайнvermögensberatersoftwarexn--fiqs8sxn--mgbab2bdxn--w4rs40ltiendaभारतम्africatoyotaotsukasakuracameracreditcardnagoyaconsultingnetworktheatermonsterprogressivepioneerxn--55qw42gracingdatingvotingvikinglivinggivingxn--bck1b9a5dre4cbrotherweatherjoburgفلسطينlplfinancialxn--clchc0ea0b2g2a9gcdfutbolschoolsocialglobaldentalwoodsidechanelairtelmatteltravelrealtorwebcamstreamభారత్unicomalstomxn--nodexn--6frz82gmuseumfurniturexn--rvc1e0am3exn--mix891faccenturexn--11b4c3dismailineustardiscountquebeccomsecclinicservicesxn--y9a3aqxn--c1avgswatchchurchsearchالاردنmarketingcontacthealthmonashshoujisanofitaipeiamericanexpresssuzukiアマゾンクラウドポイントbhartiグーグルxn--mgberp4a5d4armemorialxn--1qqw23alondonmormoninstitutevisionbostonnortoncouponmaisonamazonvirginberlindesigndurbanolayannissananquanxihuanhitachikaufengardenreisenbayerntechnologydatsunxn--90a3aclatinocasinostudiophysioxn--ngbe9e0apharmacytattootaobaoaramcoexpertreportabbottdirectselectimamatfairwindspictettargetmarketintuittravelersinsurancecreditdupontryukyusuppliesxn--tckwebnpparibasschmidtmerckmsdyodobashirestaurantbridgestonecricketxn--fpcrj9c3dbostikbroadwayattorneylefrakemerckxn--fiq228c5hscareersfarmerswinnersflowersxn--wgbh1cguitarsxn--54b7fta0ccxn--p1acfmakeupgalluplandroverxn--kcrx77d1x4agoldpointbauhausxn--mgbayh7gpahiphopplaystationxn--mgba3a4fraxn--eckvdtc9dhyundaixn--gckr3f0fistanbulticketsmarketsflightschintaireviewsxn--3e0b707ewindowsxn--fiqz9sfinancialxn--fzys8d69uvgmابوظبيdiscoverreviewবাংলাxn--5su34j936bgsgmoscowobserverapartmentsдетиارامكوсайтeurovisionxn--i1b6b1a6a2exn--xkc2dl3a5ee0hتونسموقعبارتڀارتشبكةعمانبيتكعراقreadkredbondlandbandfundfoodprodgoldfordtubecafesafelifeggeeieeefreefagepagegugezonewinememenamegamesaleablebikenikelikecarecbreherefiresaveloveliveblueartedatesitevotecaseluxebofamodaltdaasdatiaayogasinavanashiaasiajavabbvatevavivadatazaraarpacasavisasncfprofmaifsurfgolfdvagsongbingpingwangkpmggoogblogpohlfailcooldellcalldeallidlsarlfilmteamroomfarmimdbarabclubhdfcicbchsbcgmbhrichtechfishdishcashminiernikddiaudiwikimobitaxicitikiwidesiqponskinloanakdnwienopenporncerntownimmolimoolloinfonicofidolegosaxozeroaerovivoautovotomotofastbestresthostpostnextlgbtchatseatgiftmeetdietreitmintrentgentspotscotguruitausohumenucyoubanklinkpinkdclktalksilkbookseekworkrsvpaarpjeepshopcoophelpcamppccwshowbeerstarruhrflirweirhaircarsparsjprshausplusnewstipstoysjobskidsfanspicsdocsxboxamexsexynavycitysonyarmyallybabyplaydeliverybuzzgbizlamborghiniphilipsලංකාಭಾರತfitnessexpresslanxesspfizercenterwalterlawyersoccercareerkosherbrokerlockerdealerdoctorauthorxn--mgbqly7c0a67fbcvermögensberatungjaguarxn--pssy2uxn--hxt814eflickrrepairrogersairbusxn--mgbai9a5eva00beventsyachtsxn--t60b56aভাৰতভারতभारतभारोतviajeshermeshughesxn--j1aefसंगठनvillasଭାରତclaimshotelsભારતzapposphotosjuegoscondostatamotorsgratistennisਭਾਰਤtkmaxxtjmaxxschaeffleryandexxn--80aswgrealtysafetybeautyluxuryxn--3ds443gsupplyfamilyxn--o3cw4hhockeysydneyxn--90aenissayalipayenergycomputeragencyxn--rovu88b電訊盈科xn--gecrj9cstatefarmaccountantaquarelleolayangroup香格里拉xn--p1ai组织机构xn--1ck2e1bxn--mgbt3dhdschwarzموريتانياabudhabinowruzkomatsufujitsuhospitalxn--80asehdbxn--mgbtf8flxn--j6w193gxn--yfro4i67oprudentialxn--flw351ecruisescoursesrecipesxn--e1a4cferrarixn--ses554gxn--wgbl6awatchesstaplessinglesxn--mgbcpq6gpa1axn--otu796dpropertiescreditunionxn--mgbah1a3hjkrdstockholmhisamitsuالسعوديةstcgroupdomainsoriginscouponsbloombergclubmedfroganslimitedxn--80aqecdr1aexposedinternationalequipmentbarclaycardxn--q7ce6axn--mgbi4ecexpprotectionassociatesconstructionxn--cck2b3bxn--45q11candroidfoundationישראלxn--mgbca7dzdocliniqueboutiqueengineerxn--qxa6asystemsfirmdalefashionauctionxn--nqv7finfinitirentalsreliancetradingweddingfishinghostinggentingbookingcookingxn--3hcrj9cgraingerxn--czrs0tdemocratsamsungyokohamaxn--h2breg3evexn--nyqy26alundbeckmelbournevacationssolutionsfrontierxn--vermgensberatung-pwbmanagementxn--cg4bkixn--mgb2ddeslincolnhamburgsandvikcoromantblockbusterairforcebarefootxn--4dbrk0ceinvestmentsfeedbackcommunityxn--ngbrxالبحرينdiamondsamsterdamhealthcareredumbrellaxn--mxtq1mxn--2scrj9cagakhanxn--mgbpl2fhкатоликcaravanசிங்கப்பூர்richardlimortgageamericanfamilyxn--fzc2c9e2cscholarshipssaarlandxn--imr513nvlaanderensamsclubgoodyearkitchenஇந்தியாweatherchannelallfinanzxn--kput3iالسعودیۃxn--90aisxn--efvy88hالجزائرxn--mgbaam7a8hexchangejpmorganxn--tiq49xqyjfidelitysecurityxn--mk1bu44cwanggouxn--fiq64bxn--6qq986b3xlxn--mgbbh1a71exn--80ao21amarshallsxn--5tzm5gtravelerspanasoniclatrobeyoutubeaccountantsxn--rhqv96gxn--cckwcxetdanalyticsxn--ygbi2ammxبازاربھارتسوريةorganicfreseniusسورياxn--9krt00axn--qcka1pmcxn--jlq480n2rgdeloittesciencefinancexn--jvr189mxn--30rr7yhomesensehotmailbaseballfootballleclercboehringerxn--q9jyb4cxn--mix082fاليمنهمراهpolitieسودانايرانایرانnetflixyamaxunxn--lgbbat1ad8jcollegestoragecapetowncolognekerrypropertiesxn--mgbgu82axn--ogbpf8flxn--czru2dwhoswhociprianilasallexn--g2xx48cforsalebanamexaudiblexn--vermgensberater-ctbxn--zfr164bericssonvanguardxn--45brj9cindustriestheatremarriottxn--3bst00mcomparexn--mgberp4a5d4a87gcapitaldigitalالمغربbarcelonashangrilaxn--d1alfcalvinkleinwwwcitysapporokawasakinagoyasendaikobekitakyushuyokohamackjp";
-// node_modules/tldts/dist/es6/src/suffix-trie.js
+// ../deps/node_modules/tldts/dist/es6/src/suffix-trie.js
 var numberOfNodes = nodeFlags.length;
 var numberOfEdges = edgeLength.length;
 var edgeOffset = new Uint32Array(numberOfEdges);
@@ -31928,7 +32675,7 @@ function suffixLookup(hostname, options, out) {
 	out.publicSuffix = lastDot === -1 ? hostname : hostname.slice(lastDot + 1);
 	return false;
 }
-// node_modules/tldts/dist/es6/index.js
+// ../deps/node_modules/tldts/dist/es6/index.js
 var RESULT = getEmptyResult();
 function getDomain(url, options) {
 	resetResult(RESULT);
@@ -32364,6 +33111,8 @@ var readObjectSchema = (schema) => {
 		return null;
 	}
 };
+var appVersion = string().regex(/^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/, "must be like 1.0.0 without leading zeros");
+var isDeviceName = (value) => /^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i.test(value);
 /** Apps load from `snippai-app://<appId>/<path>`; each id is its own origin. */
 var APP_SCHEME = "snippai-app";
 /** The authors no App can name: `app` is for the host's own origins, `snippai` for the Apps that ship with it. */
@@ -32371,7 +33120,7 @@ var OFFICIAL_AUTHOR = "snippai";
 var RESERVED_AUTHOR = "app";
 var APP_ID = new RegExp(`^(?!xn--)[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?\\.(?!xn--|local\$)[a-z](?:[a-z0-9-]{0,37}[a-z0-9])?$`);
 /** Whether `value` can be the `id` of a manifest. */
-var isAppId = (value) => APP_ID.test(value) && !value.startsWith(`${RESERVED_AUTHOR}.`);
+var isAppId = (value) => APP_ID.test(value) && !isDeviceName(value) && !value.startsWith(`${RESERVED_AUTHOR}.`);
 var LOCAL_SUFFIX = ".local";
 /** Whether what is known by `id` came from a file: the market has nothing to do with it. */
 var isFromFile = (id) => id.endsWith(LOCAL_SUFFIX);
@@ -32407,6 +33156,14 @@ var APP_PERMISSIONS = [
 	"history.write",
 	"capture"
 ];
+/** A new permission needs a new SDK so older clients still get a compatible release. */
+var PERMISSION_SDK = {
+	network: 1,
+	ai: 1,
+	history: 1,
+	"history.write": 1,
+	capture: 1
+};
 var BUTTON_FILES = [
 	"txt",
 	"md",
@@ -32490,7 +33247,7 @@ var createSchemas = (strict) => {
 	const why = object$1({ why: localized });
 	const permissions = object$1({
 		network: object$1({
-			hosts: array(string().refine(isAppHost, "must be like https://api.example.com/*, {setting} or *")).min(1).max(20),
+			hosts: array(string().max(200).refine(isAppHost, "must be like https://api.example.com/*, {setting} or *")).min(1).max(20),
 			why: localized
 		}).optional(),
 		ai: why.optional(),
@@ -32502,7 +33259,7 @@ var createSchemas = (strict) => {
 		manifest: object$1({
 			id: string().refine(isAppId, "must be author.name in lowercase letters, digits and hyphens"),
 			name: localized,
-			version: string().regex(/^\d{1,6}\.\d{1,6}\.\d{1,6}$/, "must be like 1.0.0"),
+			version: appVersion,
 			sdk: number().int().min(1),
 			summary: localized,
 			icon: string().refine((icon) => APP_ICONS.includes(icon) || !strict || isIconFile(icon) && packagePath.safeParse(icon).success, "must be the name of an icon, or an .svg or .png file of the App"),
@@ -32626,6 +33383,9 @@ var readAppManifest = (value, { strict = false } = {}) => {
 	const read = manifestSchema.safeParse(rest);
 	const errors = read.success ? [] : messagesOf(read.error.issues);
 	if (!Array.isArray(rawActions) || rawActions.length > APP_ACTIONS_MAX) return invalid([...errors, `actions: must be a list of at most ${APP_ACTIONS_MAX}`]);
+	if (read.success) {
+		for (const permission of APP_PERMISSIONS) if (read.data.permissions?.[permission] && read.data.sdk < PERMISSION_SDK[permission]) errors.push(`permissions.${permission}: requires sdk ${PERMISSION_SDK[permission]} or higher`);
+	}
 	const hasCode = read.success && read.data.main !== void 0;
 	const actions = [];
 	const newer = [];
@@ -32665,7 +33425,7 @@ var readsOnItsOwn = ({ permissions, settings }) => Boolean(permissions.history |
 * address. The page that saves an App says with this what it showed, and
 * installing it checks that nothing was left out.
 */
-var accessNames = ({ permissions }) => APP_PERMISSIONS.flatMap((permission) => permission === "network" ? (permissions.network?.hosts ?? []).map((host) => `network ${host}`) : permissions[permission] ? [permission] : []);
+var accessNames = ({ permissions, settings }) => [...settings.some((setting) => setting.type === "folder" && setting.access === "read") ? ["folder"] : [], ...APP_PERMISSIONS.flatMap((permission) => permission === "network" ? (permissions.network?.hosts ?? []).map((host) => `network ${host}`) : permissions[permission] ? [permission] : [])];
 var asksForAnyHost = ({ permissions }) => permissions.network?.hosts.includes("*") === true;
 // src/shared/appMarket.ts
 /**
@@ -32677,7 +33437,12 @@ var asksForAnyHost = ({ permissions }) => permissions.network?.hosts.includes("*
 /** Beside the packages. A format this one cannot be read as would get another name. */
 var MARKET_FILE = "market-1.json";
 var httpsUrl = url({ protocol: /^https$/ }).max(500);
-var baseUrl = httpsUrl.refine((url) => url.endsWith("/"));
+var marketBase = httpsUrl.refine((url) => {
+	if (!URL.canParse(url)) return false;
+	const { username, password, search, hash } = new URL(url);
+	return url.endsWith("/") && !username && !password && !search && !hash;
+});
+var MARKET_MAX_BYTES = 31457280;
 var packageSchema = object({
 	/** Relative to the market file. */
 	path: string().max(300).regex(/^[a-z0-9][a-z0-9./-]*$/).refine((path) => !path.includes("..")),
@@ -32687,6 +33452,7 @@ var packageSchema = object({
 var releaseSchema = object({
 	manifest: record(string(), unknown()),
 	package: packageSchema,
+	source: httpsUrl.optional(),
 	publishedAt: datetime()
 });
 var appSchema = object({
@@ -32703,18 +33469,18 @@ var appSchema = object({
 var blockSchema = object({
 	id: string().refine(isAppId),
 	/** All of them while absent. */
-	versions: array(string()).optional(),
+	versions: array(appVersion).min(1).optional(),
 	why: localized.optional()
 });
 var marketSchema = object({
-	/** Higher each time: an old file cannot take the place of a newer one. */
+	/** Unix time of signing in seconds, advanced by one if necessary to keep it strictly increasing. */
 	serial: number().int().positive(),
 	/** Where to look from now on, before the addresses Snippai was built with. */
-	bases: array(baseUrl).max(10).default([]),
+	bases: array(marketBase).max(10).default([]),
 	/** In the order they are shown. */
 	apps: array(unknown()),
 	/** Apps that must not run any more. */
-	blocked: array(unknown()).default([])
+	blocked: array(blockSchema).default([])
 });
 var readEntry = (value) => {
 	const app = parseOrNull(appSchema, value);
@@ -32728,6 +33494,7 @@ var readEntry = (value) => {
 			const { releases: _releases, ...about } = app;
 			return {
 				...about,
+				source: release.source ?? about.source,
 				manifest: read.manifest,
 				package: release.package,
 				publishedAt: release.publishedAt
@@ -32753,7 +33520,7 @@ var readMarket = (signed) => {
 		bases: market.bases,
 		apps: entries.filter((entry) => entry !== null && entry !== "newer"),
 		newer: entries.filter((entry) => entry === "newer").length,
-		blocked: market.blocked.flatMap((value) => parseOrNull(blockSchema, value) ?? [])
+		blocked: market.blocked
 	};
 };
 var isNewerVersion = (version, than) => {
@@ -32761,15 +33528,18 @@ var isNewerVersion = (version, than) => {
 	const at = a.findIndex((part, index) => part !== b[index]);
 	return at !== -1 && a[at] > b[at];
 };
-/** What `next` asks for that `now` did not, by the names of `accessNames`. */
+var blockOf = ({ blocked }, id, version) => blocked.find((block) => block.id === id && (block.versions?.includes(version) ?? true));
+var scopedAccess = ({ settings, actions }) => [...settings.flatMap((setting) => setting.type === "folder" && setting.access === "read" ? [`folder-read ${setting.key}`] : []), ...actions.flatMap(({ id, auto, input }) => auto ? [...input.includes("screenshot") ? [`auto-screenshot ${id}`] : [], ...input.includes("recording") ? [`auto-recording ${id}`] : []] : [])];
+var marketAccess = (manifest) => [...accessNames(manifest).filter((permission) => permission !== "folder"), ...scopedAccess(manifest)];
 var addedAccess = (now, next) => {
-	const before = new Set(accessNames(now));
-	return accessNames(next).filter((name) => !before.has(name));
+	const before = new Set(marketAccess(now));
+	return marketAccess(next).filter((name) => !before.has(name));
 };
-object({
+var marketInstallRequest = object({
 	id: string().refine(isAppId),
-	/** What the App may do, as shown to the user (`accessNames`). */
-	access: array(string().max(500)).max(50)
+	version: appVersion,
+	/** Everything the user saw, including access tied to a setting or action. */
+	access: array(string().max(500)).max(100)
 });
 // src/main/apps/zip.ts
 /** Writes a zip archive. The same files always give the same bytes, whenever and wherever it is made. */
@@ -32841,7 +33611,7 @@ var ICON_TYPES = {
 };
 var extensionOf = (path) => /\.([a-z0-9]+)$/i.exec(path)?.[1].toLowerCase() ?? "";
 /** Names that cannot be written everywhere Snippai runs. */
-var isPortable = (name) => !/[<>:"\\|?*\p{Cc}]|[. ]$/u.test(name) && !/^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i.test(name);
+var isPortable = (name) => !/[<>:"\\|?*\p{Cc}]|[. ]$/u.test(name) && !isDeviceName(name);
 /** Files that are only looked at or heard, and cannot be read in a review. */
 var isMedia = (path) => /^(?:png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|mp3|wav|ogg|mp4|webm)$/.test(extensionOf(path));
 var isText = (data) => !data.subarray(0, 8e3).includes(0);
@@ -32898,6 +33668,11 @@ var checkApp = (id, files, folder) => {
 		notes
 	};
 	const { manifest } = read;
+	if (!marketInstallRequest.safeParse({
+		id,
+		version: manifest.version,
+		access: marketAccess(manifest)
+	}).success) errors.push("The install request cannot be read by Snippai.");
 	if (manifest.id !== id) errors.push(`manifest.json: id is "${manifest.id}"; in this folder it has to be "${id}".`);
 	if (manifest.main && !find(manifest.main)) errors.push(`manifest.json: there is no ${manifest.main}.`);
 	if (!isIconName(manifest.icon)) {
@@ -32925,6 +33700,13 @@ var checkApp = (id, files, folder) => {
 		notes
 	};
 };
+var packageApp = (files, folder) => {
+	const bytes = writeZip(files.map((file) => ({
+		path: file.path.slice(folder.length),
+		data: file.read()
+	})));
+	return bytes.length <= 2e7 ? bytes : null;
+};
 /** The icon of the App as the list of the market carries it; none for one that Snippai draws. */
 var iconOf = (manifest, files, folder) => {
 	if (isIconName(manifest.icon)) return void 0;
@@ -32941,16 +33723,28 @@ var settingsSchema = strictObject({
 	/** The numbers of the accounts that may change everything. */
 	maintainers: array(number().int().positive()),
 	/** Where Snippai looks from now on, before the address it was built with. */
-	bases: array(url({ protocol: /^https$/ }).endsWith("/")).max(10),
+	bases: array(marketBase).max(10),
 	/** Apps shown first. */
 	featured: array(string())
 });
 var blockedSchema = array(strictObject({
-	id: string(),
+	id: string().refine((id) => isAppId(id) && !id.startsWith(`my.`), "invalid app id"),
 	/** All of them when left out. */
-	versions: array(string()).min(1).optional(),
+	versions: array(appVersion).min(1).optional(),
 	why: localized
 }));
+var historySchema = record(string().refine(isAppId), appVersion);
+/** Check the merge result independently of the order in which PRs were approved. */
+var versionProblem = (version, published, base) => {
+	const last = base && (!published || isNewerVersion(base, published)) ? base : published;
+	return last && !isNewerVersion(version, last) ? `version has to be higher than ${last}, which is published.` : null;
+};
+var validateBlocks = (blocks, history) => {
+	for (const { id, versions } of blocks) {
+		if (!history[id]) throw new Error(`blocked.json: unknown app ${id}`);
+		for (const version of versions ?? []) if (isNewerVersion(version, history[id])) throw new Error(`blocked.json: unknown version ${id} ${version}`);
+	}
+};
 /** The JSON file at `path`, read with `schema`; throws with its name when it is wrong. */
 var readJson = (files, path, schema) => {
 	const file = files.find((entry) => entry.path === path);
@@ -33019,14 +33813,20 @@ var versionOf = ({ manifest }) => String(manifest.version);
 var sdkOf = ({ manifest }) => Number(manifest.sdk);
 /** The newest release, and after it the last one for each older version of the interface. */
 var stillNeeded = (releases) => releases.filter((release, index) => index === 0 || releases.slice(0, index).every((newer) => sdkOf(newer) > sdkOf(release)));
-var buildMarket = ({ files, previous, keys, source, now }) => {
-	if (keys.length === 0) throw new Error("There is no key to sign with");
+var RETENTION_MS = 2592e6;
+var buildMarket = ({ files, previous, key, root, authorization, source, now }) => {
+	const grant = readAuthorization(authorization, [root]);
+	if (!grant || !grant.keys.includes(publicKeyOf(key))) throw new Error("The daily signing key is not authorized by this root");
 	let before = null;
+	let serial = Math.floor(now.getTime() / 1e3);
 	if (previous !== void 0) {
-		const signed = readSigned(previous, keys.map(publicKeyOf));
-		if (signed === null) throw new Error("What is published now is not signed with this key");
-		before = JSON.parse(signed);
+		const verified = readAuthorizedMarket(previous, [root]);
+		if (!verified || !readMarket(verified.signed)) throw new Error("Cannot verify the previous market with this root");
+		if (verified.generation > grant.number || verified.generation === grant.number && grant.keys.join(",") !== verified.key) throw new Error("The daily key generation must increase on rotation");
+		before = JSON.parse(verified.signed);
+		if (verified.generation === grant.number) serial = Math.max(serial, before.serial + 1);
 	}
+	const versions = before ? historySchema.parse(before.versions) : {};
 	const { bases, featured } = readJson(files, "market.json", settingsSchema);
 	const blocked = readJson(files, "blocked.json", blockedSchema);
 	const problems = [];
@@ -33048,18 +33848,23 @@ var buildMarket = ({ files, previous, keys, source, now }) => {
 			source: source + folder,
 			icon: iconOf(manifest, own, folder)
 		};
-		if (released?.content === content) return [{
-			...about,
-			releases: last.releases
-		}];
-		if (last?.releases.some((release) => versionOf(release) === manifest.version)) return refuse(`version ${manifest.version} is published already, with other files.`);
-		const bytes = writeZip(own.map((file) => ({
-			path: file.path.slice(folder.length),
-			data: file.read()
-		})));
+		if (released?.content === content) {
+			if (before && blockOf(before, id, manifest.version) && !blockOf({ blocked }, id, manifest.version)) {
+				const restored = packageApp(own, folder);
+				if (!restored || hash(restored) !== released.package.sha256) throw new Error(`Cannot restore ${id} without a new version`);
+				packages.set(released.package.path, restored);
+			}
+			return [last];
+		}
+		const problem = versionProblem(manifest.version, versions[id], released && versionOf(released));
+		if (problem) return refuse(problem);
+		const bytes = packageApp(own, folder);
+		if (!bytes) return refuse("The packed app exceeds 20 MB.");
+		versions[id] = manifest.version;
 		const path = `packages/${id}/${manifest.version}-${hash(bytes).slice(0, 12)}.snapp`;
-		packages.set(path, bytes);
+		if (!blockOf({ blocked }, id, manifest.version)) packages.set(path, bytes);
 		const release = {
+			source: about.source,
 			manifest: json,
 			package: {
 				path,
@@ -33078,33 +33883,73 @@ var buildMarket = ({ files, previous, keys, source, now }) => {
 	const rank = (id) => featured.includes(id) ? featured.indexOf(id) : featured.length;
 	const newest = (app) => app.releases[0].publishedAt;
 	apps.sort((a, b) => rank(a.id) - rank(b.id) || newest(b).localeCompare(newest(a)) || (a.id < b.id ? -1 : 1));
-	const next = {
-		serial: Math.max((before?.serial ?? 0) + 1, Math.floor(now.getTime() / 1e3)),
+	validateBlocks(blocked, versions);
+	const available = (items, blocks) => items.flatMap(({ id, releases }) => releases.flatMap((release) => {
+		const version = versionOf(release);
+		return blockOf({ blocked: blocks }, id, version) ? [] : [{
+			id,
+			version,
+			path: release.package.path
+		}];
+	}));
+	const listed = new Set(available(apps, blocked).map(({ path }) => path));
+	const dropped = (before?.dropped ?? []).filter(({ id, version, path, at }) => !listed.has(path) && !blockOf({ blocked }, id, version) && now.getTime() - at < RETENTION_MS);
+	if (before) {
+		for (const entry of available(before.apps, before.blocked)) if (!listed.has(entry.path) && !blockOf({ blocked }, entry.id, entry.version)) dropped.push({
+			...entry,
+			at: now.getTime()
+		});
+	}
+	const market = signMarket(JSON.stringify({
+		versions,
+		dropped,
+		serial,
 		bases,
 		apps,
 		blocked
-	};
-	const market = signMarket(JSON.stringify(next), keys);
-	const read = readMarket(readSigned(market, [publicKeyOf(keys[0])]) ?? "");
+	}), [key], authorization);
+	const size = Buffer.byteLength(market);
+	if (size > 31457280) throw new Error("The signed market exceeds the 30 MiB reader limit");
+	const warnings = size >= 1e7 ? [`The signed market uses ${size} of ${MARKET_MAX_BYTES} bytes`] : [];
+	const read = readMarket(readAuthorizedMarket(market, [root])?.signed ?? "");
+	if (JSON.stringify(read?.blocked) !== JSON.stringify(blocked)) throw new Error("Snippai cannot read every block");
 	const lost = apps.filter(({ id }) => !read?.apps.some((app) => app.id === id));
 	if (!read || lost.length > 0) throw new Error(`Snippai could not read ${lost.map(({ id }) => id).join(", ") || "the market"}`);
-	const needed = [...apps, ...before?.apps ?? []].flatMap(({ releases }) => releases.map((release) => release.package.path));
+	const kept = [...listed, ...dropped.map(({ path }) => path)].filter((path) => !packages.has(path));
+	if (kept.some((name) => !/^packages\/[a-z0-9-]+\.[a-z0-9-]+\/[0-9.]+-[a-f0-9]{12}\.snapp$/.test(name))) throw new Error("Invalid package path in previous market");
 	return {
 		market,
 		packages,
-		kept: [...new Set(needed)].filter((path) => !packages.has(path)),
-		problems
+		kept,
+		problems,
+		warnings
 	};
 };
 // market/src/check.ts
 /** Checks a submission: that it is the author's own, complete and valid, and what a person should look at. */
 /** Those a new App could be mistaken for. */
 var namesOf = ({ name }) => (typeof name === "string" ? [name] : Object.values(name)).map((text) => text.trim().toLowerCase());
-var checkSubmission = ({ before, after, changed, account }) => {
+var checkSubmission = ({ before, after, changed, account, history, roots = MARKET_ROOTS }) => {
 	const errors = [];
 	const notes = [];
 	const apps = [];
 	const isMaintainer = readJson(before, "market.json", settingsSchema).maintainers.includes(account.id);
+	try {
+		if (changed.includes("keys.json")) {
+			const readKeys = (files) => {
+				const file = files.find(({ path }) => path === "keys.json");
+				const grant = file && readAuthorization(file.read().toString("utf8"), roots);
+				if (!grant) throw new Error("keys.json: invalid offline authorization");
+				return grant;
+			};
+			const number = before.some(({ path }) => path === "keys.json") ? readKeys(before).number : 0;
+			if (readKeys(after).number !== number + 1) throw new Error("keys.json: advance the key number by one");
+		}
+		if (changed.includes("market.json")) readJson(after, "market.json", settingsSchema);
+		if (changed.includes("blocked.json")) validateBlocks(readJson(after, "blocked.json", blockedSchema), history ?? {});
+	} catch (error) {
+		errors.push(error instanceof Error ? error.message : String(error));
+	}
 	const outside = changed.filter((path) => !/^apps\/[^/]+\/./.test(path));
 	if (outside.length > 0 && !isMaintainer) errors.push(`Only files of your apps can be changed, not ${outside.slice(0, 5).join(", ")}.`);
 	const authors = [...new Set(changed.flatMap((path) => /^apps\/([^/]+)\//.exec(path)?.[1] ?? []))];
@@ -33163,7 +34008,8 @@ var checkSubmission = ({ before, after, changed, account }) => {
 			if (!isAppId(id) || isFromFile(id)) errors.push(say("this folder name cannot be the name of an app."));
 			const { manifest } = checked;
 			if (!manifest) continue;
-			const access = accessNames(manifest);
+			if (checked.errors.length === 0 && !packageApp(next, folder)) errors.push(say("The packed app exceeds 20 MB."));
+			const access = marketAccess(manifest);
 			const added = last ? addedAccess(last, manifest) : access;
 			apps.push({
 				id,
@@ -33173,7 +34019,8 @@ var checkSubmission = ({ before, after, changed, account }) => {
 				access,
 				added
 			});
-			if (last && !isNewerVersion(manifest.version, last.version)) errors.push(say(`version has to be higher than ${last.version}, which is published.`));
+			const problem = versionProblem(manifest.version, history?.[id], last?.version);
+			if (problem) errors.push(say(problem));
 			if (last && added.length > 0) notes.push(say(`it asks for more than before: ${added.join(", ")}.`));
 			const names = namesOf(manifest);
 			if (!isOfficialId(id) && names.some((name) => name.includes("snippai"))) notes.push(say("its name could be taken for an app of Snippai."));
@@ -33350,10 +34197,18 @@ var HELP = `node tools/market.mjs <command>
   review  Has a model read it. Needs REVIEW_API_URL, REVIEW_MODEL and REVIEW_API_KEY.  --head  --out
   post    Puts the result on the pull request.  --out
   build   Makes the site.  --previous <folder>, or --first when there is none yet  --out <folder>
-  keygen  Makes the key the market is signed with.  <file>: where to write the private key; the public one goes beside it`;
-var { positionals: [command, target], values } = parseArgs({
+  keygen  Creates a private key at <file> and its public key beside it.
+  keys    --root <offline.pem> --key <daily.pem.pub> [--key <other.pub>] signs keys.json offline
+  rotate  <offline.pem> <new-daily.pem> generates and authorizes a replacement daily key`;
+var { positionals: [command, target, dailyFile], values } = parseArgs({
 	allowPositionals: true,
 	options: {
+		root: { type: "string" },
+		key: {
+			type: "string",
+			multiple: true
+		},
+		published: { type: "string" },
 		base: {
 			type: "string",
 			default: "origin/main"
@@ -33394,8 +34249,36 @@ var git = createGit(".");
 var filesOf = (commit) => [
 	"apps",
 	"market.json",
-	"blocked.json"
+	"blocked.json",
+	"keys.json"
 ].flatMap((name) => git.files(commit, name));
+var GRANT_FILE = "keys.json";
+var roots = process.env.MARKET_TEST_ROOT && !process.env.GITHUB_ACTIONS ? [env("MARKET_TEST_ROOT")] : MARKET_ROOTS;
+var publishedHistory = () => {
+	if (!values.published) return void 0;
+	const verified = readAuthorizedMarket(fs.readFileSync(values.published, "utf8"), roots) ?? fail("Cannot verify the published version history");
+	return historySchema.parse(JSON.parse(verified.signed).versions);
+};
+var authorize = (secret, keys) => {
+	const root = publicKeyOf(secret);
+	if (roots.length && !roots.includes(root)) fail("The offline key does not match the pinned root");
+	let number = 1;
+	if (fs.existsSync(GRANT_FILE)) number = (readAuthorization(fs.readFileSync(GRANT_FILE, "utf8"), [root]) ?? fail("The offline root does not match keys.json")).number + 1;
+	const authorization = authorizeMarketKey(secret, keys, number);
+	fs.writeFileSync(`${GRANT_FILE}.tmp`, authorization + "\n", { flag: "wx" });
+	fs.renameSync(`${GRANT_FILE}.tmp`, GRANT_FILE);
+	console.log(`Generation ${number}. Update MARKET_SIGNING_KEY with the daily key and commit only ${GRANT_FILE}.`);
+};
+var generate = (file) => {
+	const key = createMarketKey();
+	fs.writeFileSync(file, key, {
+		mode: 384,
+		flag: "wx"
+	});
+	const open = publicKeyOf(key);
+	fs.writeFileSync(`${file}.pub`, `${open}\n`, { flag: "wx" });
+	return open;
+};
 var COMMANDS = {
 	check: () => {
 		const [before, after] = [filesOf(values.base), filesOf(values.head)];
@@ -33422,8 +34305,14 @@ var COMMANDS = {
 			before,
 			after,
 			changed,
-			account: accountOf()
+			account: accountOf(),
+			roots,
+			history: publishedHistory()
 		});
+		if (process.env.REQUIRE_AUTHORIZATION === "true" && checked.apps.some(({ removed }) => !removed)) {
+			const event = JSON.parse(fs.readFileSync(env("GITHUB_EVENT_PATH"), "utf8"));
+			if (!/^- \[[xX]\] I have the right to distribute this app and its contents\. I authorize Snippai to package, sign, host and update them\. I understand the submission is public and may be sent to a third-party AI reviewer\./m.test(event.pull_request?.body ?? "")) checked.errors.push("Confirm the distribution rights checkbox in the pull request description.");
+		}
 		if (values.out) return writeOut("check.json", checked);
 		for (const { id, was, version, access } of checked.apps) console.log(`${id} ${was ? `${was} → ` : ""}${version ?? "removed"}${access.length ? `, asks for ${access.join(", ")}` : ""}`);
 		for (const note of checked.notes) console.log(`Note: ${note}`);
@@ -33458,14 +34347,21 @@ var COMMANDS = {
 		const previous = values.previous;
 		canSign();
 		const keys = readMarketKeys(env("MARKET_SIGNING_KEY")) ?? fail("MARKET_SIGNING_KEY is not a whole key: save all of the file that keygen wrote");
-		const { market, packages, kept, problems } = buildMarket({
+		if (keys.length !== 1) fail("Set MARKET_SIGNING_KEY to exactly one daily key");
+		const authorization = (git.files("HEAD", GRANT_FILE)[0] ?? fail("Run keys and commit keys.json first")).read().toString("utf8");
+		const { market, packages, kept, problems, warnings } = buildMarket({
+			root: roots.find((key) => readAuthorization(authorization, [key])) ?? fail("No pinned root verifies keys.json"),
+			authorization,
 			files: filesOf("HEAD"),
 			previous: previous === void 0 ? void 0 : fs.readFileSync(path.join(previous, MARKET_FILE), "utf8"),
-			keys,
-			source: `${env("GITHUB_SERVER_URL")}/${env("GITHUB_REPOSITORY")}/tree/${process.env.GITHUB_REF_NAME || "main"}/`,
+			key: keys[0],
+			source: `${env("GITHUB_SERVER_URL")}/${env("GITHUB_REPOSITORY")}/tree/${git.commitOf("HEAD")}/`,
 			now: /* @__PURE__ */ new Date()
 		});
+		let size = 0;
 		const write = (name, data) => {
+			size += Buffer.byteLength(data);
+			if (size > 1e9) fail("The market site exceeds 1 GB");
 			fs.mkdirSync(path.dirname(path.join(out, name)), { recursive: true });
 			fs.writeFileSync(path.join(out, name), data);
 		};
@@ -33473,6 +34369,8 @@ var COMMANDS = {
 		for (const [name, bytes] of packages) write(name, bytes);
 		write(".nojekyll", "");
 		write(MARKET_FILE, market);
+		if (size >= 1e8) warnings.push(`The market site uses ${size} of 1 GB`);
+		for (const warning of warnings) console.log(`::warning::${warning}`);
 		console.log(`${packages.size} new packages, ${kept.length} kept`);
 		if (problems.length > 0) {
 			for (const problem of problems) console.log(`::error::${problem.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A")}`);
@@ -33480,15 +34378,21 @@ var COMMANDS = {
 		}
 	},
 	keygen: () => {
-		const file = target ?? fail("Say where to write the private key");
 		canSign();
-		const key = createMarketKey();
-		fs.writeFileSync(file, key, {
-			mode: 384,
-			flag: "wx"
-		});
-		fs.writeFileSync(`${file}.pub`, `${publicKeyOf(key)}\n`);
-		console.log(`The private key is in ${file}. Save it as the secret MARKET_SIGNING_KEY of the market repository, keep a copy somewhere safe, and delete the file.\nThe public key, for Snippai, is in ${file}.pub.`);
+		generate(target ?? fail("Specify a new key file outside the repository"));
+		console.log("Keep root keys offline with two backups. Only daily private keys belong in MARKET_SIGNING_KEY.");
+	},
+	keys: () => {
+		canSign();
+		const root = values.root ?? fail("Specify the offline key with --root");
+		const files = values.key ?? fail("Specify a daily public key with --key");
+		authorize(fs.readFileSync(root, "utf8"), files.map((name) => fs.readFileSync(name, "utf8").trim()));
+	},
+	rotate: () => {
+		canSign();
+		const rootFile = target ?? fail("Specify the path to the offline root");
+		const dest = dailyFile ?? fail("Specify a new daily key path outside the repository");
+		authorize(fs.readFileSync(rootFile, "utf8"), [generate(dest)]);
 	}
 };
 var run = command && Object.hasOwn(COMMANDS, command) ? COMMANDS[command] : void 0;
